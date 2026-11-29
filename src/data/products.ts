@@ -35,6 +35,8 @@ export type Product = {
     docs?: string;
     /** "GitHub" link. Leave empty for private repos. */
     github?: string;
+    /** "Watch demo" link: the product's demo video on YouTube. */
+    demo?: string;
   };
   order: number;
   copy: Record<Locale, ProductCopy>;
@@ -52,6 +54,7 @@ export const products: Product[] = [
     links: {
       app: process.env.PULSE_APP_URL || "https://pulse.aurynix.dev",
       docs: "https://pulse-api.aurynix.dev/docs",
+      demo: "https://www.youtube.com/watch?v=jSmEGuHFO04",
       // TODO: add https://github.com/Aurynix/aurynix-pulse once the repo is public (it is private now).
     },
     order: 1,
@@ -92,6 +95,7 @@ export const products: Product[] = [
       app: process.env.NEXUS_APP_URL || "https://nexus.aurynix.dev",
       // TODO: add API docs URL if the Nexus backend docs become public.
       github: "https://github.com/Aurynix/aurynix-nexus-web",
+      demo: "https://www.youtube.com/watch?v=qbmkI5PwSzs",
     },
     order: 2,
     copy: {
@@ -128,6 +132,7 @@ export const products: Product[] = [
       app: process.env.APEX_APP_URL || "https://apex.aurynix.dev",
       docs: "https://apex-api.aurynix.dev/docs",
       github: "https://github.com/Aurynix/aurynix-apex",
+      demo: "https://www.youtube.com/watch?v=Yim9E3j5gbE",
     },
     order: 3,
     copy: {

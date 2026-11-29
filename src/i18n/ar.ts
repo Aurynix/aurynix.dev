@@ -53,6 +53,7 @@ export const ar: Dictionary = {
     title: "منتجات تساعد الفرق على البدء بالأهم أولًا.",
     liveApp: "التطبيق المباشر",
     apiDocs: "توثيق API",
+    watchDemo: "شاهد العرض",
     github: "GitHub",
     linkFor: (name: string) => ` الخاص بـ ${name}`,
     repoFor: (name: string) => ` مستودع ${name}`,

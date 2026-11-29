@@ -55,6 +55,7 @@ export const en = {
     title: "Products that help teams act on the right thing first.",
     liveApp: "Live App",
     apiDocs: "API Docs",
+    watchDemo: "Watch demo",
     github: "GitHub",
     /** Screen-reader text appended to each link so it makes sense on its own. */
     linkFor: (name: string) => ` for ${name}`,
