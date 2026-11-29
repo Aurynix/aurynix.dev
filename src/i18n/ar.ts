@@ -44,7 +44,7 @@ export const ar: Dictionary = {
   metrics: [
     { value: "2.2×", label: "مشترون أكثر مقارنةً بالترتيب العشوائي (Apex)" },
     { value: "43%", label: "من المشترين ضمن أعلى 20% من العملاء المُقيَّمين (Apex)" },
-    { value: "600+", label: "اختبار API يعمل في CI مع كل تغيير (Pulse)" },
+    { value: "850+", label: "اختبار آلي يعمل في CI مع كل تغيير (Pulse)" },
     { value: "1 GiB", label: "من الذاكرة يكفي لتشغيل Pulse بالكامل: ست خدمات (Pulse)" },
   ],
 

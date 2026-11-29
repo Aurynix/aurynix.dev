@@ -34,7 +34,7 @@ cp .env.example .env.local
 |---|---|
 | `PULSE_APP_URL` | https://pulse.aurynix.dev |
 | `NEXUS_APP_URL` | https://nexus.aurynix.dev |
-| `APEX_APP_URL` | https://aurynix-apex-demo.onrender.com |
+| `APEX_APP_URL` | https://apex.aurynix.dev |
 
 They are read at build time, so restart `npm run dev` or redeploy after changing them. On Vercel, set them under Settings → Environment Variables.
 

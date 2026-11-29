@@ -46,7 +46,7 @@ export const en = {
   metrics: [
     { value: "2.2×", label: "more buyers found than random ordering (Apex)" },
     { value: "43%", label: "of buyers sit in the top 20% of scored leads (Apex)" },
-    { value: "600+", label: "API tests run in CI on every change (Pulse)" },
+    { value: "850+", label: "automated tests run in CI on every change (Pulse)" },
     { value: "1 GiB", label: "of RAM runs the whole Pulse stack: six services (Pulse)" },
   ],
 
