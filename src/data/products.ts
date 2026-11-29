@@ -98,7 +98,7 @@ export const products: Product[] = [
       en: {
         tagline: "AI business assistant",
         description:
-          "An AI assistant you chat with. It answers from your own documents, reads and sends your Gmail, manages your Google Calendar, searches the web, and remembers what you tell it. It always asks before doing anything that leaves the app.",
+          "An AI assistant you chat with. It answers from your own documents, reads and sends your Gmail, manages your Google Calendar, searches the web, checks the weather, and remembers what you tell it. It always asks before doing anything that leaves the app.",
         highlights: [
           "Answers cite the file and page, with OCR for scanned PDFs",
           "Email and calendar actions wait for your approval",
@@ -109,7 +109,7 @@ export const products: Product[] = [
       ar: {
         tagline: "مساعد أعمال بالذكاء الاصطناعي",
         description:
-          "مساعد ذكي تتحدث معه. يجيب من مستنداتك، ويقرأ بريدك في Gmail ويرسل منه، ويدير تقويم Google، ويبحث في الويب، ويتذكّر ما تخبره به. ويطلب إذنك دائمًا قبل أي إجراء يخرج من التطبيق.",
+          "مساعد ذكي تتحدث معه. يجيب من مستنداتك، ويقرأ بريدك في Gmail ويرسل منه، ويدير تقويم Google، ويبحث في الويب، ويعرض حالة الطقس، ويتذكّر ما تخبره به. ويطلب إذنك دائمًا قبل أي إجراء يخرج من التطبيق.",
         highlights: [
           "الإجابات تذكر الملف والصفحة، مع التعرّف الضوئي على ملفات PDF الممسوحة",
           "إجراءات البريد والتقويم تنتظر موافقتك",
@@ -125,8 +125,8 @@ export const products: Product[] = [
     status: "live",
     image: { src: "/products/apex.webp", width: 1600, height: 829 },
     links: {
-      app: process.env.APEX_APP_URL || "https://aurynix-apex-demo.onrender.com",
-      docs: "https://aurynix-apex.onrender.com/docs",
+      app: process.env.APEX_APP_URL || "https://apex.aurynix.dev",
+      docs: "https://apex-api.aurynix.dev/docs",
       github: "https://github.com/Aurynix/aurynix-apex",
     },
     order: 3,
@@ -142,7 +142,7 @@ export const products: Product[] = [
         ],
         imageAlt:
           "Aurynix Apex ranks an uploaded CSV of leads into High, Medium and Low segments with the top reason for each score",
-        note: "The demo runs on free hosting and may take ~30–60 seconds to wake up on first load.",
+        note: "The demo runs on free hosting and may take up to 2 minutes to wake up on first load.",
       },
       ar: {
         tagline: "تقييم العملاء المحتملين بالتعلم الآلي",
@@ -155,7 +155,7 @@ export const products: Product[] = [
         ],
         imageAlt:
           "Aurynix Apex يرتّب ملف CSV مرفوعًا من العملاء المحتملين إلى فئات عالية ومتوسطة ومنخفضة مع السبب الأبرز لكل درجة",
-        note: "العرض التجريبي يعمل على استضافة مجانية وقد يستغرق نحو 30–60 ثانية ليبدأ عند أول تحميل.",
+        note: "العرض التجريبي يعمل على استضافة مجانية وقد يستغرق حتى دقيقتين ليبدأ عند أول تحميل.",
       },
     },
   },
