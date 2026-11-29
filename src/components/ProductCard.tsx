@@ -2,7 +2,7 @@ import type { LocalizedProduct } from "@/data/products";
 import type { Dictionary } from "@/i18n";
 import { BrowserFrame } from "./BrowserFrame";
 import { StatusBadge } from "./StatusBadge";
-import { CheckIcon, ExternalIcon, GitHubIcon } from "./icons";
+import { CheckIcon, ExternalIcon, GitHubIcon, PlayIcon } from "./icons";
 
 type Props = { product: LocalizedProduct; index: number; t: Dictionary["products"] };
 
@@ -14,7 +14,7 @@ export function ProductCard({ product, index, t }: Props) {
   const flip = index % 2 === 1; // screenshot alternates sides on wide screens
   const number = String(index + 1).padStart(2, "0");
   const headingId = `product-${product.slug}`;
-  const hasLinks = links.app || links.docs || links.github;
+  const hasLinks = links.app || links.docs || links.github || links.demo;
 
   return (
     <article
@@ -54,6 +54,13 @@ export function ProductCard({ product, index, t }: Props) {
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-btn bg-accent px-4 text-[15px] font-semibold text-accent-ink hover:bg-accent-hover"
               >
                 {t.liveApp} <ExternalIcon className="size-4" />
+                <span className="sr-only">{t.linkFor(name)}</span>
+              </a>
+            )}
+            {links.demo && (
+              <a href={links.demo} className={secondaryLink}>
+                <PlayIcon className="size-4 text-accent-text" /> {t.watchDemo}{" "}
+                <ExternalIcon className="size-4" />
                 <span className="sr-only">{t.linkFor(name)}</span>
               </a>
             )}

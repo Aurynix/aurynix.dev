@@ -86,6 +86,7 @@ Products are data, not components. To add one:
     app: "https://orbit.aurynix.dev",   // "Live App"
     docs: "https://…/docs",             // "API Docs"
     github: "https://github.com/Aurynix/…",
+    demo: "https://www.youtube.com/watch?v=…", // "Watch demo"
   },
   order: 4,
   copy: {
