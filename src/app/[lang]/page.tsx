@@ -4,6 +4,7 @@ import { Hero } from "@/components/Hero";
 import { Metrics } from "@/components/Metrics";
 import { Products } from "@/components/Products";
 import { HowItsBuilt } from "@/components/HowItsBuilt";
+import { Learn } from "@/components/Learn";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { getProducts } from "@/data/products";
@@ -30,6 +31,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Metrics t={t} />
         <Products t={t} products={products} />
         <HowItsBuilt t={t} />
+        <Learn lang={lang} t={t} />
         <Contact t={t} />
       </main>
       <Footer t={t} products={products} />

@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { site } from "@/data/site";
+import { youtube } from "@/data/learn";
 import type { LocalizedProduct } from "@/data/products";
 import type { Dictionary } from "@/i18n";
+import { YouTubeIcon } from "./icons";
 
 const footerLink = "inline-flex min-h-11 items-center px-2.5 text-muted hover:text-ink";
 
@@ -31,6 +33,10 @@ export function Footer({ t, products }: Props) {
             ))}
           <a href={site.githubOrg} className={footerLink}>
             GitHub
+          </a>
+          <a href={youtube.channel} className={`${footerLink} gap-1.5`}>
+            <YouTubeIcon className="size-4" />
+            {t.footer.youtube}
           </a>
           <a href={`mailto:${site.email}`} className={footerLink}>
             {site.email}

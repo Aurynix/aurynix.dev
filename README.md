@@ -53,7 +53,7 @@ src/
     sitemap.ts           /sitemap.xml
     robots.ts            /robots.txt
     icon.png, apple-icon.png, favicon.ico
-  components/            Header, Hero, Metrics, Products, ProductCard, HowItsBuilt, Contact, Footer,
+  components/            Header, Hero, Metrics, Products, ProductCard, HowItsBuilt, Learn, Contact, Footer,
                          ThemeToggle (+ theme.ts, the no-flash <head> script)
   i18n/
     config.ts            supported languages
@@ -61,9 +61,11 @@ src/
   data/
     site.ts              email, GitHub org, portfolio link
     products.ts          the product list (typed), with each product's text per language
+    learn.ts             the YouTube series in the Learn section (playlist, episodes)
 public/
   brand/logo.png
   products/*.webp        product screenshots
+  learn/                 series thumbnail
 ```
 
 ## Add or change a product
@@ -102,6 +104,16 @@ Products are data, not components. To add one:
 TypeScript fails the build if a language is missing.
 
 Any link you leave out is hidden. Cards are sorted by `order`, and the screenshot alternates sides. The first product is also shown in the hero. The "N products, all live" badge counts `status: "live"` products automatically.
+
+## Add a YouTube episode
+
+The Learn section shows the ongoing Arabic series "رحلة البيانات" (The Data Journey). When an episode goes public, add it to the end of `episodes` in `src/data/learn.ts`:
+
+```ts
+{ videoId: "XXXXXXXXXXX", duration: "3:10", title: { en: "English title", ar: "العنوان" } },
+```
+
+The episode count badge updates itself. The upload schedule text is `learn.schedule` in `src/i18n/en.ts` and `ar.ts`.
 
 ## Languages
 

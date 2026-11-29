@@ -32,6 +32,9 @@ export function Header({ lang, t }: Props) {
           <a href="#how" className={`${navLink} max-md:hidden`}>
             {t.header.how}
           </a>
+          <a href="#learn" className={`${navLink} max-sm:hidden`}>
+            {t.header.learn}
+          </a>
           <a href={site.githubOrg} className={`${navLink} gap-2 max-sm:hidden`}>
             <GitHubIcon className="size-[18px]" />
             {t.header.github}

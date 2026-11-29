@@ -16,6 +16,7 @@ export const ar: Dictionary = {
     navLabel: "القائمة الرئيسية",
     products: "المنتجات",
     how: "كيف نبنيها",
+    learn: "تعلّم",
     github: "GitHub",
     contact: "تواصل معنا",
     switchLanguage: "التبديل إلى الإنجليزية (English)",
@@ -83,6 +84,24 @@ export const ar: Dictionary = {
     },
   },
 
+  learn: {
+    eyebrow: "تعلّم",
+    title: "دروس مجانية من الفريق الذي يبني هذه المنتجات.",
+    tags: ["مجانية", "بالعربي", "مشروع حقيقي"],
+    seriesName: "رحلة البيانات",
+    seriesTagline: "من محلل بيانات إلى مهندس بيانات",
+    description:
+      "سلسلة فيديو عربية مجانية مبنية حول مشروع حقيقي واحد على بيانات Olist للتجارة الإلكترونية، من أول جدول بيانات حتى خطوط بيانات تعمل في بيئة الإنتاج.",
+    thumbnailAlt: "رحلة البيانات، الحلقة 1: شو يعني تحليل بيانات؟",
+    // Arabic counted nouns: plural (حلقات) for 3–10, singular (حلقة) otherwise.
+    episodeCount: (n: number) => `${n} ${n >= 3 && n <= 10 ? "حلقات" : "حلقة"}`,
+    episodesLabel: "الحلقات المتاحة",
+    moreComing: "المزيد من الحلقات في الطريق.",
+    schedule: "حلقات جديدة كل أحد وخميس الساعة 6 مساءً.",
+    watch: "شاهد السلسلة",
+    subscribe: "اشترك",
+  },
+
   contact: {
     title: "لديك سير عمل يجب أن يتولاه الذكاء الاصطناعي؟",
     body: "أخبرنا بما يستهلك وقت فريقك، وسنعود إليك.",
@@ -92,5 +111,6 @@ export const ar: Dictionary = {
     navLabel: "روابط التذييل",
     builtBy: "صُنع بواسطة فريق Aurynix.",
     portfolio: "معرض أعمال المؤسس",
+    youtube: "YouTube",
   },
 };

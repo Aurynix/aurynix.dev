@@ -14,6 +14,7 @@ export const en = {
     navLabel: "Main",
     products: "Products",
     how: "How it's built",
+    learn: "Learn",
     github: "GitHub",
     contact: "Get in touch",
     /** Tooltip and screen-reader label for the language (globe) button. */
@@ -86,6 +87,24 @@ export const en = {
     },
   },
 
+  learn: {
+    eyebrow: "LEARN",
+    title: "Free lessons from the people who build it.",
+    tags: ["Free", "In Arabic", "Real project"],
+    seriesName: "The Data Journey",
+    seriesTagline: "From data analyst to data engineer",
+    description:
+      "A free Arabic video series built around one real project on the Olist e-commerce dataset, from your first spreadsheet to production data pipelines.",
+    thumbnailAlt: "The Data Journey, episode 1: What is data analysis?",
+    episodeCount: (n: number) => `${n} episodes`,
+    episodesLabel: "Episodes out now",
+    moreComing: "More episodes on the way.",
+    // Keep in sync with the channel's upload schedule.
+    schedule: "New episodes every Sunday and Thursday at 6 PM.",
+    watch: "Watch the series",
+    subscribe: "Subscribe",
+  },
+
   contact: {
     title: "Have a workflow AI should be handling?",
     body: "Tell us what your team spends its time on, and we'll get back to you.",
@@ -95,6 +114,7 @@ export const en = {
     navLabel: "Footer",
     builtBy: "Built by the Aurynix team.",
     portfolio: "Founder's portfolio",
+    youtube: "YouTube",
   },
 };
 
