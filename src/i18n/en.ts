@@ -25,8 +25,12 @@ export const en = {
     closeMenu: "Close menu",
   },
 
+  /** Theme button: tooltip, and its spoken name in each mode. */
   theme: {
-    label: "Switch light or dark theme",
+    title: "Change theme: auto, light or dark",
+    auto: "Theme: auto, follows your device",
+    light: "Theme: light",
+    dark: "Theme: dark",
   },
 
   hero: {

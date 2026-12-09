@@ -139,7 +139,7 @@ The site is in English and Arabic (right-to-left), each at its own URL: English 
 
 ## Theme
 
-The theme follows the device's light/dark setting by default. The button in the header cycles **Auto → Light → Dark** and saves the choice in `localStorage`; going back to Auto follows the device again. A small script in `<head>` (`src/components/theme.ts`) applies the theme before the page paints, so there is no flash.
+The theme follows the device's light/dark setting by default. The button in the header cycles three modes: **Auto** (follows the device, live), then the opposite of what is shown, then the other one, then back to Auto, so the first click always changes the colours. Light and Dark are saved in `localStorage`; Auto clears the saved choice. The icon shows the current mode. A small script in `<head>` (`src/components/theme.ts`) applies the theme before the page paints, so there is no flash.
 
 ## Email auto-reply
 

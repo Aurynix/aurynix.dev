@@ -63,6 +63,16 @@ export function MoonIcon({ className }: IconProps) {
   );
 }
 
+/** Half-filled circle: theme follows the device. */
+export function AutoThemeIcon({ className }: IconProps) {
+  return (
+    <svg {...base} strokeWidth={2} className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 export function ImageIcon({ className }: IconProps) {
   return (
     <svg {...base} strokeWidth={2} className={className}>
