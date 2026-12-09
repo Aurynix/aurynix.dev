@@ -70,7 +70,7 @@ src/
     products.ts          the product list (typed), with each product's text per language
     learn.ts             the YouTube series in the Learn section (playlist, episodes)
 public/
-  brand/                 Logo 2.0 (stitched letters): lockups (en, ar), small-size lockups for header/footer, wordmark, display, monogram, app icon
+  brand/                 Logo 2.0 (stitched letters): lockups for link previews and the README, small-size lockups for header/footer, monogram, app icon
   products/*.webp        product screenshots
   learn/                 series cover
 scripts/
