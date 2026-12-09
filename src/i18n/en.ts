@@ -32,7 +32,7 @@ export const en = {
   },
 
   hero: {
-    allLive: (n: number) => `${numberWords[n] ?? n} AI products, all live in production`,
+    allLive: (n: number) => `${numberWords[n] ?? n} products, all live in production`,
     someLive: (n: number) => `${n} live in production`,
     headline: "Built carefully.",
     headlineAccent: "Shipped for real.",
