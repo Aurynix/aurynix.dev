@@ -37,6 +37,8 @@ export const ar: Dictionary = {
       "Aurynix مجموعة من منتجات الذكاء الاصطناعي الجاهزة للإنتاج لفرق المبيعات والأعمال. كل منتج يعمل فعليًا، مع التقييم والمراقبة والاختبارات والنشر الحقيقي.",
     cta: "استكشف المنتجات",
     github: "عرض على GitHub",
+    // TODO(ar): check this reads naturally as a card heading.
+    productsLabel: "قيد التشغيل",
   },
 
   metricsLabel: "النتائج",

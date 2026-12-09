@@ -40,7 +40,8 @@ export const en = {
       "Aurynix makes AI products for sales and business teams, from Palestine. Each one runs live, with evaluation, monitoring, tests and real deployment behind it.",
     cta: "Explore the products",
     github: "View on GitHub",
-    /** The second hero column on the Arabic page. */
+    /** Heading of the product card beside the hero (wide screens only). */
+    productsLabel: "In production",
   },
 
   // Every figure comes from a product README; update both together.

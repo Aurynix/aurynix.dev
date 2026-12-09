@@ -1,14 +1,13 @@
 import { site } from "@/data/site";
 import type { LocalizedProduct } from "@/data/products";
-import Image from "next/image";
 import type { Dictionary, Locale } from "@/i18n";
 import { GitHubIcon } from "./icons";
 import { Badge } from "./ui/Badge";
 import { Button } from "./ui/Button";
-import { StitchLine } from "./ui/StitchBand";
+import { StitchBand } from "./ui/StitchBand";
 
-// Hero: headline, description and buttons, with the tatreez mark beside them
-// on wide screens (hidden on phones and tablets).
+// Hero: headline, description and buttons, with a card of the products beside
+// them on wide screens (hidden on phones and tablets, where the products follow soon after).
 
 type Props = { lang: Locale; t: Dictionary; products: LocalizedProduct[] };
 
@@ -39,13 +38,32 @@ export function Hero({ lang, t, products }: Props) {
           </div>
         </div>
 
-        {/* Decorative: the tatreez mark from the logo, large. Both colour versions
-            are in the page and CSS shows the one for the current theme. */}
-        <div aria-hidden className="flex items-center justify-center gap-12 max-lg:hidden">
-          <StitchLine vertical className="h-80" />
-          <Image src="/brand/aurynix-mark.svg" alt="" width={320} height={320} priority className="size-80 dark:hidden" />
-          <Image src="/brand/aurynix-mark-on-dark.svg" alt="" width={320} height={320} className="hidden size-80 dark:block" />
-        </div>
+        {/* Each row jumps to that product's section further down the page. */}
+        <aside aria-labelledby="hero-products" className="w-[22rem] self-center max-lg:hidden">
+          <div className="overflow-hidden rounded-panel border border-line bg-surface">
+            <p id="hero-products" className="label-mono px-6 pt-6 text-olive">
+              {t.hero.productsLabel}
+            </p>
+            <ul className="mt-2 divide-y divide-line px-6">
+              {products.map((p) => (
+                <li key={p.slug}>
+                  <a href={`#product-${p.slug}`} className="group flex items-start justify-between gap-4 py-4">
+                    <span className="min-w-0">
+                      <span className="block font-display text-lg font-semibold text-ink group-hover:text-accent">
+                        {p.name}
+                      </span>
+                      <span className="mt-0.5 block text-sm text-muted">{p.tagline}</span>
+                    </span>
+                    <Badge tone={p.status === "live" ? "live" : "neutral"} className="shrink-0">
+                      {t.products.status[p.status]}
+                    </Badge>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <StitchBand className="mt-2" />
+          </div>
+        </aside>
       </div>
     </section>
   );
