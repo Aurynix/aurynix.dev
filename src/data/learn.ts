@@ -45,7 +45,7 @@ export const dataJourney = {
     },
   ] satisfies Episode[],
   /** Episodes planned for the whole series. */
-  planned: 26,
+  planned: 27,
 };
 
 export const episodeUrl = (videoId: string) =>

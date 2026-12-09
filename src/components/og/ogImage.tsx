@@ -31,6 +31,8 @@ const font = {
 };
 const lockups = {
   en: { file: () => readFile(join(process.cwd(), "public/brand/aurynix-lockup-light.svg")), ratio: 512.818 / 150 },
+  // TODO(logo): aurynix-lockup-ar-light.svg is a stand-in (new monogram + the
+  // previous Arabic word) until there is a regular-size Arabic Logo 2.0 lockup.
   ar: { file: () => readFile(join(process.cwd(), "public/brand/aurynix-lockup-ar-light.svg")), ratio: 418.46 / 150 },
 } satisfies Record<Locale, unknown>;
 const arabicHeadline = () => readFile(join(process.cwd(), "src/assets/og/headline-ar.png"));
