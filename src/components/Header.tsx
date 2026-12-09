@@ -1,6 +1,7 @@
 import { site } from "@/data/site";
-import { locales, type Dictionary, type Locale } from "@/i18n";
-import { GitHubIcon, GlobeIcon } from "./icons";
+import { defaultLocale, localePath, locales, type Dictionary, type Locale } from "@/i18n";
+import { GitHubIcon } from "./icons";
+import { LanguageLink } from "./LanguageLink";
 import { MobileMenu, type MenuItem } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
 import { buttonClass } from "./ui/Button";
@@ -14,6 +15,10 @@ type Props = { lang: Locale; t: Dictionary };
 export function Header({ lang, t }: Props) {
   const other = locales.find((l) => l !== lang)!;
   const h = t.header;
+  // To English, go through /?lang=en so the saved Arabic choice is replaced first;
+  // otherwise "/" would send the visitor straight back to /ar.
+  const languageHref = other === defaultLocale ? `/?lang=${other}` : localePath(other);
+  const language = <LanguageLink href={languageHref} hrefLang={other} label={h.switchLanguage} />;
 
   const items: MenuItem[] = [
     { href: "#products", label: h.products },
@@ -41,7 +46,7 @@ export function Header({ lang, t }: Props) {
             <GitHubIcon className="size-[18px]" />
             {h.github}
           </a>
-          <LanguageLink other={other} label={h.switchLanguage} />
+          {language}
           <ThemeToggle label={t.theme.label} />
           <a href={contact.href} className={buttonClass("ink", "ms-2")}>
             {contact.label}
@@ -49,27 +54,11 @@ export function Header({ lang, t }: Props) {
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
-          <LanguageLink other={other} label={h.switchLanguage} />
+          {language}
           <ThemeToggle label={t.theme.label} />
           <MobileMenu items={items} contact={contact} openLabel={h.openMenu} closeLabel={h.closeMenu} />
         </div>
       </nav>
     </header>
-  );
-}
-
-// Globe icon. Saves the choice (see src/proxy.ts) and reloads the same URL in
-// the other language. The label (in this page's language) names the target.
-function LanguageLink({ other, label }: { other: Locale; label: string }) {
-  return (
-    <a
-      href={`/?lang=${other}`}
-      hrefLang={other}
-      aria-label={label}
-      title={label}
-      className="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-sand hover:text-ink"
-    >
-      <GlobeIcon className="size-5" />
-    </a>
   );
 }

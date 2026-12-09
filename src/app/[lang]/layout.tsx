@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Bricolage_Grotesque, IBM_Plex_Sans_Arabic, Instrument_Sans, JetBrains_Mono, Reem_Kufi } from "next/font/google";
 import { site } from "@/data/site";
-import { getDictionary, isLocale, localeMeta, locales } from "@/i18n";
+import { getDictionary, isLocale, localeMeta, localePath, locales } from "@/i18n";
 import { themeScript } from "@/components/theme";
 import "../globals.css";
 
@@ -50,11 +50,17 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     title: t.title,
     description: t.description,
     applicationName: site.name,
-    // One public URL for every language (see src/proxy.ts).
-    alternates: { canonical: "/" },
+    // English at "/", Arabic at "/ar"; each page names itself and the other.
+    alternates: {
+      canonical: localePath(lang),
+      languages: {
+        ...Object.fromEntries(locales.map((l) => [l, localePath(l)])),
+        "x-default": "/",
+      },
+    },
     openGraph: {
       type: "website",
-      url: "/",
+      url: localePath(lang),
       siteName: site.name,
       title: t.title,
       description: t.description,
