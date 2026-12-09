@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Bricolage_Grotesque, IBM_Plex_Sans_Arabic, Instrument_Sans, JetBrains_Mono, Reem_Kufi } from "next/font/google";
 import { site } from "@/data/site";
 import { getDictionary, isLocale, localeMeta, localePath, locales } from "@/i18n";
-import { themeScript } from "@/components/theme";
+import { themeColor, themeScript } from "@aurynix/brand";
 import "../globals.css";
 
 // Self-hosted at build time by next/font: no request to Google from visitors.
@@ -76,19 +76,15 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   };
 }
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F6EFE3" },
-    { media: "(prefers-color-scheme: dark)", color: "#17120F" },
-  ],
-};
+// Browser UI colour per theme, from the brand kit.
+export const viewport: Viewport = { themeColor };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
   return (
-    // data-theme is set by themeScript before paint, so React must not complain about it.
+    // data-theme and data-theme-mode are set by the brand kit's themeScript before paint, so React must not complain about them.
     <html
       lang={lang}
       dir={localeMeta[lang].dir}

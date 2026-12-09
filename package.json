@@ -4,11 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/sync-brand.mjs --check",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "brand:sync": "node scripts/sync-brand.mjs"
   },
   "dependencies": {
+    "@aurynix/brand": "https://codeload.github.com/Aurynix/aurynix-brand/tar.gz/refs/tags/v2.0.2",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",

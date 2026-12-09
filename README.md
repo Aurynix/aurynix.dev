@@ -49,7 +49,7 @@ They are read at build time, so restart `npm run dev` or redeploy after changing
 src/
   proxy.ts               serves English at /, sends Arabic visitors to /ar, remembers the choice
   app/
-    globals.css          design tokens (colors, fonts, radii, shadows): retheme here
+    globals.css          imports the brand kit's theme; site-specific CSS only
     [lang]/
       layout.tsx         <html lang dir>, fonts, metadata (title, canonical, hreflang, Open Graph)
       page.tsx           the page: puts the sections in order
@@ -61,7 +61,7 @@ src/
   assets/fonts/          static TTFs used only by the social card
   assets/og/             headline-ar.png: the Arabic card's headline (regenerate with the script below)
   components/            Header, Hero, ServicesMarquee, Metrics, Products, ProductCard, HowItsBuilt, Learn, Contact, Footer,
-                         ThemeToggle (+ theme.ts, the no-flash <head> script)
+                         ThemeToggle (+ theme.ts, helpers matching the kit's no-flash script)
   i18n/
     config.ts            supported languages
     en.ts, ar.ts         all page copy, one file per language
@@ -70,11 +70,12 @@ src/
     products.ts          the product list (typed), with each product's text per language
     learn.ts             the YouTube series in the Learn section (playlist, episodes)
 public/
-  brand/                 Logo 2.0 (stitched letters): lockups for link previews and the README, small-size lockups for header/footer, monogram, app icon
+  brand/                 Logo 2.0 files copied from the brand kit (npm run brand:sync)
   products/*.webp        product screenshots
   learn/                 series cover
 scripts/
   og-arabic-headline.mjs re-renders assets/og/headline-ar.png after hero text changes in ar.ts
+  sync-brand.mjs         copies logos/icons from the brand kit; --check runs before every build
 ```
 
 ## Add or change a product
@@ -139,7 +140,7 @@ The site is in English and Arabic (right-to-left), each at its own URL: English 
 
 ## Theme
 
-The theme follows the device's light/dark setting by default. The button in the header cycles three modes: **Auto** (follows the device, live), then the opposite of what is shown, then the other one, then back to Auto, so the first click always changes the colours. Light and Dark are saved in `localStorage`; Auto clears the saved choice. The icon shows the current mode. A small script in `<head>` (`src/components/theme.ts`) applies the theme before the page paints, so there is no flash.
+The theme follows the device's light/dark setting by default. The button in the header cycles three modes: **Auto** (follows the device, live), then the opposite of what is shown, then the other one, then back to Auto, so the first click always changes the colours. Light and Dark are saved in `localStorage`; Auto clears the saved choice. The icon shows the current mode. A small script in `<head>` (`themeScript` from the brand kit) applies the theme before the page paints, so there is no flash.
 
 ## Email auto-reply
 
@@ -164,12 +165,18 @@ Setup (one time):
 
 Free plan: 100 emails a day, and each received copy counts too, so every message to hello@ uses 2 (one received, one reply).
 
-## Retheme
+## Brand (colours, fonts, logos)
 
-All colors, fonts, radii and shadows are CSS variables at the top of `src/app/globals.css`:
-`:root` holds the light theme and the `:root[data-theme="dark"]` block holds the dark theme. The `@theme inline` block maps them to Tailwind class names (`bg-surface`, `text-ink`, `rounded-card`, …), so components never contain raw colors.
+The identity comes from the Aurynix brand kit, [`@aurynix/brand`](https://github.com/Aurynix/aurynix-brand), pinned to a tagged version in `package.json`:
 
-The fonts are Inter, with Cairo for Arabic text, loaded by `next/font` in `src/app/[lang]/layout.tsx` and self-hosted at build time.
+- **Colours, themes, type scale, radii and base styles**: `src/app/globals.css` imports `@aurynix/brand/tailwind.css`, which defines the Tailwind names the components use (`bg-surface`, `text-ink`, `bg-fill`, `rounded-card`, `text-display`, `label-mono`, …). Components never contain raw colours. Only site-specific CSS (the hero stitch animation) lives in `globals.css`.
+- **Theme script and browser colours**: `themeScript` and `themeColor` come from the kit (`src/app/[lang]/layout.tsx`); `src/components/theme.ts` has the matching helpers for the theme button.
+- **Fonts**: Bricolage Grotesque, Instrument Sans, JetBrains Mono, Reem Kufi and IBM Plex Sans Arabic, loaded by `next/font` in `src/app/[lang]/layout.tsx` under the variable names the kit expects.
+- **Logos and icons**: copies of the kit's files in `public/brand/` and `src/app/` (`icon.svg`, `favicon.ico`, `apple-icon.png`). `npm run build` first checks they match the pinned kit and fails if not.
+
+To change the identity, change the kit, tag a new version, update the version in `package.json` (`npm i https://codeload.github.com/Aurynix/aurynix-brand/tar.gz/refs/tags/vX.Y.Z`), then run `npm run brand:sync`. The kit is installed from its public tarball, so builds need no GitHub credentials.
+
+`public/brand/aurynix-lockup-ar-light.svg` is not from the kit: it is a stand-in for the Arabic link-preview card until a regular-size Arabic lockup exists.
 
 ## Copy and links
 

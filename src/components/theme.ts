@@ -1,4 +1,4 @@
-// Shared by the <head> script (server) and ThemeToggle (client).
+// Theme helpers for ThemeToggle (client).
 
 export type Theme = "light" | "dark";
 /** "auto" follows the device setting; "light"/"dark" are saved choices. */
@@ -7,13 +7,9 @@ export type ThemeMode = Theme | "auto";
 export const THEME_KEY = "theme";
 export const DARK_QUERY = "(prefers-color-scheme: dark)";
 
-/**
- * Runs in <head> before the page paints, so there is no flash of the wrong theme.
- * Sets <html data-theme> (what is shown) and <html data-theme-mode> (what the
- * button shows): a saved "light"/"dark" choice wins, otherwise "auto" and the
- * device setting decides. Keep it in sync with the helpers below.
- */
-export const themeScript = `(function(){var d=document.documentElement;try{var m=localStorage.getItem("${THEME_KEY}");if(m!=="light"&&m!=="dark")m="auto";d.dataset.themeMode=m;d.dataset.theme=m==="dark"||(m==="auto"&&matchMedia("${DARK_QUERY}").matches)?"dark":"light"}catch(e){d.dataset.themeMode="auto";d.dataset.theme="light"}})()`;
+// The <head> script that sets these attributes before paint comes from the brand
+// kit (themeScript in @aurynix/brand). These helpers must match it: localStorage key
+// "theme", values "light"/"dark", anything else means "auto".
 
 export function readMode(): ThemeMode {
   try {
