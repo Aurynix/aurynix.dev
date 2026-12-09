@@ -1,0 +1,66 @@
+"use client";
+
+import Image from "next/image";
+import { useRef } from "react";
+import { ImageIcon } from "./icons";
+
+// "See a screenshot": opens the product's real screenshot in a modal <dialog>
+// (Escape, the close button or a click outside closes it; focus returns to the link).
+// The backdrop colour is the dark --bg written out: ::backdrop does not reliably see CSS variables.
+
+type Props = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  label: string;
+  closeLabel: string;
+  productName: string;
+};
+
+export function ScreenshotDialog({ src, width, height, alt, label, closeLabel, productName }: Props) {
+  const ref = useRef<HTMLDialogElement>(null);
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => ref.current?.showModal()}
+        className="inline-flex min-h-11 items-center gap-2 rounded-full text-[15px] font-semibold text-accent underline-offset-4 hover:underline"
+      >
+        <ImageIcon className="size-4" />
+        {label}
+        <span className="sr-only">: {productName}</span>
+      </button>
+      <dialog
+        ref={ref}
+        aria-label={`${productName}: ${alt}`}
+        onClick={(e) => e.target === ref.current && ref.current.close()}
+        className="m-auto w-[min(1200px,calc(100vw-2rem))] max-w-none overflow-visible bg-transparent p-0 backdrop:bg-[rgb(20_16_14/0.8)]"
+      >
+        <div className="flex justify-end pb-2">
+          <button
+            type="button"
+            onClick={() => ref.current?.close()}
+            aria-label={closeLabel}
+            title={closeLabel}
+            className="inline-flex size-11 items-center justify-center rounded-full bg-surface text-ink"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden className="size-5" fill="none" stroke="currentColor" strokeWidth={2}>
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        <Image
+          src={src}
+          width={width}
+          height={height}
+          alt={alt}
+          sizes="(min-width: 1232px) 1200px, 100vw"
+          loading="lazy"
+          className="h-auto w-full rounded-card border border-line"
+        />
+      </dialog>
+    </>
+  );
+}

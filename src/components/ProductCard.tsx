@@ -1,90 +1,107 @@
+import type { ReactNode } from "react";
 import type { LocalizedProduct } from "@/data/products";
 import type { Dictionary } from "@/i18n";
-import { BrowserFrame } from "./BrowserFrame";
-import { StatusBadge } from "./StatusBadge";
-import { CheckIcon, ExternalIcon, GitHubIcon, PlayIcon } from "./icons";
+import { ScreenshotDialog } from "./ScreenshotDialog";
+import { ExternalIcon, GitHubIcon, PlayIcon } from "./icons";
+import { Badge } from "./ui/Badge";
+import { buttonClass } from "./ui/Button";
+import { BulletList } from "./ui/BulletList";
+import { CardArticle } from "./ui/Card";
+import { ApprovalMock } from "./visuals/ApprovalMock";
+import { LeadBoard } from "./visuals/LeadBoard";
+import { HOT_SCORES } from "./visuals/leadBoardData";
+import { LiftBars } from "./visuals/LiftBars";
 
-type Props = { product: LocalizedProduct; index: number; t: Dictionary["products"] };
+type Props = { product: LocalizedProduct; index: number; t: Dictionary };
 
-const secondaryLink =
-  "inline-flex min-h-11 items-center gap-1.5 rounded-btn border border-line-strong px-4 text-[15px] font-semibold text-ink hover:border-accent";
+const smallSecondary = buttonClass("secondary", "px-5 text-[15px]");
+
+/** The illustration for each product; products without one show their screenshot instead. */
+function visualFor(slug: string, v: Dictionary["visuals"]): ReactNode {
+  switch (slug) {
+    case "pulse":
+      return <LeadBoard label={v.pulse.label(HOT_SCORES)} title={v.pulse.title} legend={v.pulse.legend} />;
+    case "nexus":
+      return <ApprovalMock t={v.nexus} />;
+    case "apex":
+      return <LiftBars t={v.apex} />;
+    default:
+      return null;
+  }
+}
 
 export function ProductCard({ product, index, t }: Props) {
   const { name, tagline, description, highlights, status, image, imageAlt, links, note } = product;
-  const flip = index % 2 === 1; // screenshot alternates sides on wide screens
+  const p = t.products;
+  const flip = index % 2 === 1; // illustration alternates sides on wide screens
   const number = String(index + 1).padStart(2, "0");
   const headingId = `product-${product.slug}`;
-  const hasLinks = links.app || links.docs || links.github || links.demo;
+  const visual = visualFor(product.slug, t.visuals);
 
   return (
-    <article
+    <CardArticle
       aria-labelledby={headingId}
-      className={`flex flex-wrap items-center gap-10 rounded-card border border-line bg-surface p-6 sm:p-10 lg:gap-12 ${
-        flip ? "lg:flex-row-reverse" : ""
-      }`}
+      className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-14 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}
     >
-      <div className="min-w-0 flex-[1_1_380px]">
+      <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-3">
-          <p className="text-[13px] font-bold tracking-[0.14em] text-subtle uppercase">
-            {number} · {tagline}
+          <p className="label-mono text-muted">
+            <span dir="ltr">{number}</span> · {tagline}
           </p>
-          <StatusBadge status={status} label={t.status[status]} />
+          <Badge tone={status === "live" ? "live" : "neutral"}>{p.status[status]}</Badge>
         </div>
-        <h3 id={headingId} className="mt-2.5 text-4xl font-extrabold tracking-[-0.03em]">
+        <h3 id={headingId} className="mt-4 text-h3 text-ink">
           {name}
         </h3>
-        <p className="mt-3.5 text-lg leading-relaxed text-muted">{description}</p>
+        <p className="mt-4 text-copy text-body">{description}</p>
 
-        {highlights.length > 0 && (
-          <ul className="mt-5 flex flex-col gap-3 text-base text-ink-2">
-            {highlights.map((h) => (
-              <li key={h} className="flex items-start gap-3">
-                <CheckIcon className="mt-0.5 size-5 flex-none text-accent-text" />
-                {h}
-              </li>
-            ))}
-          </ul>
-        )}
+        {highlights.length > 0 && <BulletList items={highlights} className="mt-6" />}
 
-        {hasLinks && (
-          <div className="mt-7 flex flex-wrap gap-2.5">
-            {links.app && (
-              <a
-                href={links.app}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-btn bg-accent px-4 text-[15px] font-semibold text-accent-ink hover:bg-accent-hover"
-              >
-                {t.liveApp} <ExternalIcon className="size-4" />
-                <span className="sr-only">{t.linkFor(name)}</span>
-              </a>
-            )}
-            {links.demo && (
-              <a href={links.demo} className={secondaryLink}>
-                <PlayIcon className="size-4 text-accent-text" /> {t.watchDemo}{" "}
-                <ExternalIcon className="size-4" />
-                <span className="sr-only">{t.linkFor(name)}</span>
-              </a>
-            )}
-            {links.docs && (
-              <a href={links.docs} className={secondaryLink}>
-                {t.apiDocs} <ExternalIcon className="size-4" />
-                <span className="sr-only">{t.linkFor(name)}</span>
-              </a>
-            )}
-            {links.github && (
-              <a href={links.github} className={secondaryLink}>
-                <GitHubIcon className="size-4" /> {t.github} <ExternalIcon className="size-4" />
-                <span className="sr-only">{t.repoFor(name)}</span>
-              </a>
-            )}
-          </div>
-        )}
+        <div className="mt-8 flex flex-wrap items-center gap-2.5">
+          {links.app && (
+            <a href={links.app} className={buttonClass("primary", "px-5 text-[15px]")}>
+              {p.liveApp} <ExternalIcon className="size-4" />
+              <span className="sr-only">{p.linkFor(name)}</span>
+            </a>
+          )}
+          {links.demo && (
+            <a href={links.demo} className={smallSecondary}>
+              <PlayIcon className="size-4" /> {p.watchDemo}
+              <span className="sr-only">{p.linkFor(name)}</span>
+            </a>
+          )}
+          {links.docs && (
+            <a href={links.docs} className={smallSecondary}>
+              {p.apiDocs} <ExternalIcon className="size-4" />
+              <span className="sr-only">{p.linkFor(name)}</span>
+            </a>
+          )}
+          {links.github && (
+            <a href={links.github} className={smallSecondary}>
+              <GitHubIcon className="size-4" /> {p.github}
+              <span className="sr-only">{p.repoFor(name)}</span>
+            </a>
+          )}
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-x-5">
+          <ScreenshotDialog
+            {...image}
+            alt={imageAlt}
+            label={p.screenshot}
+            closeLabel={p.close}
+            productName={name}
+          />
+        </div>
 
-        {note && <p className="mt-4 text-sm text-subtle">{note}</p>}
+        {note && <p className="mt-2 text-sm text-muted">{note}</p>}
       </div>
 
-      <div className="min-w-0 flex-[1_1_520px]">
-        <BrowserFrame {...image} alt={imageAlt} address={links.app?.replace(/^https?:\/\//, "")} />
+      <div className="min-w-0 rounded-[16px] bg-sunk/60 p-6 sm:p-10">
+        {visual ?? (
+          // eslint-disable-next-line @next/next/no-img-element -- fallback for products without an illustration
+          <img src={image.src} width={image.width} height={image.height} alt={imageAlt} className="h-auto w-full rounded-field" />
+        )}
       </div>
-    </article>
+    </CardArticle>
   );
 }

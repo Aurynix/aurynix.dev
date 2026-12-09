@@ -19,7 +19,10 @@ export const ar: Dictionary = {
     learn: "تعلّم",
     github: "GitHub",
     contact: "تواصل معنا",
+    language: "English",
     switchLanguage: "التبديل إلى الإنجليزية (English)",
+    openMenu: "افتح القائمة",
+    closeMenu: "أغلق القائمة",
   },
 
   theme: {
@@ -35,26 +38,62 @@ export const ar: Dictionary = {
       "Aurynix مجموعة من منتجات الذكاء الاصطناعي الجاهزة للإنتاج لفرق المبيعات والأعمال. كل منتج يعمل فعليًا، مع التقييم والمراقبة والاختبارات والنشر الحقيقي.",
     cta: "استكشف المنتجات",
     github: "عرض على GitHub",
+    echo: {
+      kicker: "ذكاء اصطناعي لفرق المبيعات والأعمال",
+      headline: "مبني بإتقان. شغّال بجد.",
+      body: "منتجات بتفهم العربي والإنجليزي من أول يوم، وبتشتغل فعلياً عند زباين حقيقيين، مش عرض تجريبي.",
+    },
   },
 
   metricsLabel: "النتائج",
   metrics: [
-    { value: "2.2×", label: "مشترون أكثر مقارنةً بالترتيب العشوائي (Apex)" },
-    { value: "43%", label: "من المشترين ضمن أعلى 20% من العملاء المُقيَّمين (Apex)" },
-    { value: "850+", label: "اختبار آلي يعمل في CI مع كل تغيير (Pulse)" },
-    { value: "1 GiB", label: "من الذاكرة يكفي لتشغيل Pulse بالكامل: ست خدمات (Pulse)" },
+    { value: "2.2×", label: "مشترون أكثر مقارنةً بالترتيب العشوائي", product: "Apex" },
+    { value: "43%", label: "من المشترين ضمن أعلى 20% من العملاء المُقيَّمين", product: "Apex" },
+    { value: "850+", label: "اختبار آلي يعمل في CI مع كل تغيير", product: "Pulse" },
+    { value: "1 GiB", label: "من الذاكرة تكفي لتشغيل المنظومة كاملة: ست خدمات", product: "Pulse" },
   ],
 
   products: {
     eyebrow: "المنتجات",
     title: "منتجات تساعد الفرق على البدء بالأهم أولًا.",
+    echo: "ثلاث منتجات، كل واحد بيحل مشكلة وحدة وبيحلها منيح.",
     liveApp: "التطبيق المباشر",
     apiDocs: "توثيق API",
     watchDemo: "شاهد العرض",
     github: "GitHub",
+    screenshot: "شوف لقطة من التطبيق", // TODO(ar)
+    close: "إغلاق",
     linkFor: (name: string) => ` الخاص بـ ${name}`,
     repoFor: (name: string) => ` مستودع ${name}`,
     status: { live: "مباشر", beta: "تجريبي", soon: "قريبًا" },
+  },
+
+  // TODO(ar): review the text inside the product illustrations.
+  visuals: {
+    pulse: {
+      label: (scores: number[]) =>
+        `لوحة العملاء: 64 عميلًا، خمسة منهم مميّزون للبدء بهم، بدرجات ${scores.join("، ")}.`,
+      title: "كل عميل نقلة",
+      legend: "ابدأ بهؤلاء",
+    },
+    nexus: {
+      label: "محادثة كمثال: Nexus يطلب الموافقة قبل إضافة اجتماع إلى التقويم.",
+      request: "ضيف اجتماع “Aurynix Team Sync” بكرة الساعة 6 المسا وادعِ الفريق.",
+      waiting: "بانتظار موافقتك",
+      question: "إضافة إلى تقويمك؟",
+      event: "Aurynix Team Sync",
+      when: "بكرة · 6:00 مساءً",
+      guests: "المدعوون: الفريق",
+      approve: "موافقة",
+      cancel: "إلغاء",
+      source: "المصدر: team-handbook.pdf · ص 4",
+    },
+    apex: {
+      title: "اتصل بأعلى 20% من العملاء · المشترون الذين وصلتهم",
+      random: "ترتيب عشوائي",
+      ranked: "بترتيب Apex",
+      result: "مشترون أكثر بـ2.2× بنفس الجهد.",
+    },
   },
 
   how: {
@@ -102,12 +141,13 @@ export const ar: Dictionary = {
 
   contact: {
     title: "لديك سير عمل يجب أن يتولاه الذكاء الاصطناعي؟",
+    echo: "احكيلنا شو بياخد وقت فريقك.",
     body: "أخبرنا بما يستهلك وقت فريقك، وسنعود إليك.",
   },
 
   footer: {
     navLabel: "روابط التذييل",
-    builtBy: "صُنع بواسطة فريق Aurynix.",
+    founded: "أسّسها يزن السديح", // TODO(ar): confirm the Arabic spelling of the founder's name
     portfolio: "معرض أعمال المؤسس",
     youtube: "YouTube",
   },

@@ -1,63 +1,59 @@
 import { site } from "@/data/site";
 import type { LocalizedProduct } from "@/data/products";
-import type { Dictionary } from "@/i18n";
-import { BrowserFrame } from "./BrowserFrame";
+import { localeMeta, type Dictionary, type Locale } from "@/i18n";
 import { GitHubIcon } from "./icons";
+import { Badge } from "./ui/Badge";
+import { Button } from "./ui/Button";
+import { StitchLine } from "./ui/StitchBand";
 
-type Props = { t: Dictionary; products: LocalizedProduct[] };
+// Bilingual hero: the page's language first (start side), the other language's
+// "echo" second, with a dashed red stitch line between. Stacks on phones.
 
-export function Hero({ t, products }: Props) {
+type Props = { lang: Locale; t: Dictionary; other: Locale; o: Dictionary; products: LocalizedProduct[] };
+
+const headingSize = (lang: Locale) => (lang === "ar" ? "text-display-ar" : "text-display");
+
+export function Hero({ lang, t, other, o, products }: Props) {
   const live = products.filter((p) => p.status === "live").length;
-  const featured = products[0];
+  const echo = o.hero.echo;
 
   return (
-    <section
-      id="top"
-      className="mx-auto flex max-w-page flex-wrap items-center gap-14 px-6 pt-16 pb-10 sm:pt-22"
-    >
-      <div className="min-w-0 flex-[1_1_460px]">
-        {live > 0 && (
-          <p className="inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-surface px-3.5 py-2 text-sm font-semibold text-ink-2">
-            <span className="size-2 rounded-full bg-live" aria-hidden />
-            {live === products.length && live > 1 ? t.hero.allLive(live) : t.hero.someLive(live)}
+    <section id="top" className="mx-auto max-w-page px-6 pt-14 pb-16 sm:pt-20 sm:pb-24">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1.55fr)_auto_minmax(0,1fr)] lg:gap-12">
+        <div className="min-w-0">
+          {live > 0 && (
+            <Badge tone="live">
+              {live === products.length && live > 1 ? t.hero.allLive(live) : t.hero.someLive(live)}
+            </Badge>
+          )}
+          <h1 className={`mt-7 ${headingSize(lang)} text-balance text-ink`}>
+            {t.hero.headline} <span className="text-accent">{t.hero.headlineAccent}</span>
+          </h1>
+          <p className="mt-6 max-w-[34rem] text-lead text-body">{t.hero.description}</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Button href="#products">{t.hero.cta}</Button>
+            <Button href={site.githubOrg} variant="secondary">
+              <GitHubIcon className="size-5" />
+              {t.hero.github}
+            </Button>
+          </div>
+        </div>
+
+        <StitchLine vertical className="max-lg:hidden" />
+        <StitchLine className="lg:hidden" />
+
+        <div lang={other} dir={localeMeta[other].dir} className="min-w-0 self-center">
+          <p className="text-[15px] font-semibold text-accent">{echo.kicker}</p>
+          <p
+            role="heading"
+            aria-level={2}
+            className={`mt-4 font-display ${other === "ar" ? "text-display-ar font-bold" : "text-h2 font-extrabold"} text-balance text-ink`}
+          >
+            {echo.headline}
           </p>
-        )}
-        <h1 className="mt-6 text-5xl leading-[1.02] font-extrabold tracking-[-0.045em] text-balance sm:text-[68px] rtl:text-[42px] rtl:sm:text-[56px]">
-          {t.hero.headline}
-          <br />
-          <span className="text-accent-text">{t.hero.headlineAccent}</span>
-        </h1>
-        <p className="mt-5 max-w-[520px] text-lg leading-relaxed text-muted sm:text-xl">
-          {t.hero.description}
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href="#products"
-            className="inline-flex min-h-12 items-center rounded-btn bg-accent px-6 text-base font-semibold text-accent-ink shadow-glow hover:bg-accent-hover"
-          >
-            {t.hero.cta}
-          </a>
-          <a
-            href={site.githubOrg}
-            className="inline-flex min-h-12 items-center gap-2 rounded-btn border border-line-strong bg-surface px-6 text-base font-semibold text-ink hover:border-accent"
-          >
-            <GitHubIcon className="size-5" />
-            {t.hero.github}
-          </a>
+          <p className="mt-5 max-w-[30rem] text-lead text-body">{echo.body}</p>
         </div>
       </div>
-
-      {featured && (
-        <div className="min-w-0 flex-[1_1_520px]">
-          <BrowserFrame
-            {...featured.image}
-            alt={featured.imageAlt}
-            address={featured.links.app?.replace(/^https?:\/\//, "")}
-            priority
-            shadow="frame"
-          />
-        </div>
-      )}
     </section>
   );
 }

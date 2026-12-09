@@ -84,6 +84,8 @@
   --text-display: clamp(2.75rem, 1.55rem + 4.4vw, 4.75rem);
   --text-display--line-height: 1.02;
   --text-display--letter-spacing: -0.035em;
+  --text-display-ar: clamp(2.5rem, 1.6rem + 3.2vw, 4.25rem);
+  --text-display-ar--line-height: 1.3;
   --text-h2: clamp(2rem, 1.45rem + 2vw, 3rem);
   --text-h2--line-height: 1.08;
   --text-h2--letter-spacing: -0.025em;
@@ -96,39 +98,6 @@
   --text-copy--line-height: 1.6;
   --text-label: 0.75rem;
   --text-label--line-height: 1.4;
-
-  /* ── Legacy names, kept only until the sections are rebuilt (step 6). ── */
-  --color-surface-2: var(--bg-sunk);
-  --color-line-strong: var(--line);
-  --color-ink-2: var(--text-body);
-  --color-subtle: var(--text-muted);
-  --color-accent-hover: var(--accent);
-  --color-accent-ink: var(--on-accent);
-  --color-accent-text: var(--accent);
-  --color-live-soft: var(--live-bg);
-  --color-live-text: var(--live);
-  --color-beta: var(--accent);
-  --color-beta-soft: var(--accent-soft);
-  --color-soon: var(--text-muted);
-  --color-soon-soft: var(--bg-sunk);
-  --color-inverse-bg: var(--bg-sunk);
-  --color-inverse-surface: var(--surface);
-  --color-inverse-line: var(--line);
-  --color-inverse-ink: var(--text);
-  --color-inverse-muted: var(--text-body);
-  --color-inverse-accent: var(--accent);
-  --color-inverse-track: var(--line);
-  --color-inverse-bar-a: var(--text-muted);
-  --color-inverse-bar-b: var(--accent);
-  --color-frame-bar: var(--bg-sunk);
-  --color-frame-url: var(--text-muted);
-  --color-header: var(--bg);
-  --radius-btn: 9999px;
-  --radius-tile: 16px;
-  --radius-frame: 16px;
-  --shadow-frame: none;
-  --shadow-card: none;
-  --shadow-glow: none;
 
 }
 

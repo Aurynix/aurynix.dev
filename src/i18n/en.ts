@@ -1,9 +1,15 @@
 // English copy for the whole page. ar.ts must have the same shape (TypeScript checks it).
 // Product copy lives with each product in src/data/products.ts.
+//
+// "echo" strings are shown on the *other* language's page, in this language:
+// the English page shows ar.hero.echo, ar.products.echo and ar.contact.echo
+// (marked lang="ar"), and the Arabic page shows these English ones.
+
+const numberWords = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
 
 export const en = {
   meta: {
-    title: "Aurynix — Production AI systems",
+    title: "Aurynix — Built carefully. Shipped for real.",
     description:
       "Aurynix builds production AI products for sales and business teams: Pulse for lead qualification, Nexus as an AI business assistant, and Apex for ML lead scoring.",
   },
@@ -17,8 +23,12 @@ export const en = {
     learn: "Learn",
     github: "GitHub",
     contact: "Get in touch",
-    /** Tooltip and screen-reader label for the language (globe) button. */
+    /** Visible label of the language link, written in the language it switches to. */
+    language: "عربي",
+    /** Tooltip and screen-reader label for the language link. */
     switchLanguage: "Switch to Arabic (العربية)",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
   },
 
   theme: {
@@ -26,42 +36,77 @@ export const en = {
   },
 
   hero: {
-    allLive: (n: number) => `${n} products, all live in production`,
+    allLive: (n: number) => `${numberWords[n] ?? n} AI products, all live in production`,
     someLive: (n: number) => `${n} live in production`,
-    // Headline is split so the second part can be shown in the accent color.
-    // Alternative draft: "Building intelligent products that solve real-world problems."
-    headline: "AI systems that ship.",
-    headlineAccent: "Not demos.",
+    headline: "Built carefully.",
+    headlineAccent: "Shipped for real.",
     description:
-      "Aurynix is a line of production AI products for sales and business teams. Each one runs live, with evaluation, monitoring, tests and real deployment.",
-    cta: "Explore products",
+      "Aurynix makes AI products for sales and business teams, from Palestine. Each one runs live, with evaluation, monitoring, tests and real deployment behind it.",
+    cta: "Explore the products",
     github: "View on GitHub",
+    /** The second hero column on the Arabic page. */
+    echo: {
+      kicker: "AI for sales and business teams",
+      headline: "Built carefully. Shipped for real.",
+      body: "Products that understand Arabic and English from day one, and work for real customers. Not a demo.",
+    },
   },
 
   // Every figure comes from a product README; update both together.
   metricsLabel: "Results",
   metrics: [
-    { value: "2.2×", label: "more buyers found than random ordering (Apex)" },
-    { value: "43%", label: "of buyers sit in the top 20% of scored leads (Apex)" },
-    { value: "850+", label: "automated tests run in CI on every change (Pulse)" },
-    { value: "1 GiB", label: "of RAM runs the whole Pulse stack: six services (Pulse)" },
+    { value: "2.2×", label: "more buyers found than random ordering", product: "Apex" },
+    { value: "43%", label: "of buyers sit in the top 20% of scored leads", product: "Apex" },
+    { value: "850+", label: "automated tests run in CI on every change", product: "Pulse" },
+    { value: "1 GiB", label: "of RAM runs the whole stack: six services", product: "Pulse" },
   ],
 
   products: {
-    eyebrow: "THE PRODUCTS",
+    eyebrow: "The products",
     title: "Products that help teams act on the right thing first.",
-    liveApp: "Live App",
-    apiDocs: "API Docs",
+    echo: "Three products. Each one solves one problem, and solves it well.",
+    liveApp: "Live app",
+    apiDocs: "API docs",
     watchDemo: "Watch demo",
     github: "GitHub",
+    screenshot: "See a screenshot",
+    close: "Close",
     /** Screen-reader text appended to each link so it makes sense on its own. */
     linkFor: (name: string) => ` for ${name}`,
     repoFor: (name: string) => ` repository for ${name}`,
     status: { live: "Live", beta: "Beta", soon: "Coming soon" },
   },
 
+  /** Text inside the product illustrations. */
+  visuals: {
+    pulse: {
+      label: (scores: number[]) =>
+        `Lead board: 64 leads, five highlighted to act on first, scored ${scores.join(", ")}.`,
+      title: "Every lead is a move",
+      legend: "act on these first",
+    },
+    nexus: {
+      label: "Example chat: Nexus asks for approval before adding a meeting to the calendar.",
+      request: "Add “Aurynix Team Sync” tomorrow at 6 PM and invite the team.",
+      waiting: "Waiting for your approval",
+      question: "Add to your calendar?",
+      event: "Aurynix Team Sync",
+      when: "Tomorrow · 6:00 PM",
+      guests: "Guests: the team",
+      approve: "Approve",
+      cancel: "Cancel",
+      source: "Source: team-handbook.pdf · p. 4",
+    },
+    apex: {
+      title: "Call the top 20% of leads · buyers reached",
+      random: "Random order",
+      ranked: "Ranked by Apex",
+      result: "2.2× more buyers for the same effort.",
+    },
+  },
+
   how: {
-    eyebrow: "HOW IT'S BUILT",
+    eyebrow: "How it's built",
     title: "Shipping AI is 30% the model. The other 70% is what keeps it running.",
     model: "Model 30%",
     rest: "Everything around it 70%",
@@ -86,7 +131,7 @@ export const en = {
   },
 
   learn: {
-    eyebrow: "LEARN",
+    eyebrow: "Learn",
     title: "Free lessons from the people who build it.",
     tags: ["Free", "In Arabic", "Real project"],
     seriesName: "The Data Journey",
@@ -105,12 +150,13 @@ export const en = {
 
   contact: {
     title: "Have a workflow AI should be handling?",
+    echo: "Tell us what takes up your team's time.",
     body: "Tell us what your team spends its time on, and we'll get back to you.",
   },
 
   footer: {
     navLabel: "Footer",
-    builtBy: "Built by the Aurynix team.",
+    founded: "founded by Yazan Al-Sedih",
     portfolio: "Founder's portfolio",
     youtube: "YouTube",
   },
