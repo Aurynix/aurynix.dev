@@ -48,11 +48,12 @@ src/
     [lang]/
       layout.tsx         <html lang dir>, fonts, metadata (title, canonical, hreflang, Open Graph)
       page.tsx           the page: puts the sections in order
-      opengraph-image.png, twitter-image.png   1200×630 social card
+      opengraph-image.tsx, twitter-image.tsx   1200×630 social card, drawn at build time
     api/inbound/route.ts Resend webhook: auto-reply to mail sent to hello@aurynix.dev
     sitemap.ts           /sitemap.xml
     robots.ts            /robots.txt
-    icon.png, apple-icon.png, favicon.ico
+    icon.svg, apple-icon.png, favicon.ico, manifest.ts
+  assets/fonts/          static TTFs used only by the social card
   components/            Header, Hero, Metrics, Products, ProductCard, HowItsBuilt, Learn, Contact, Footer,
                          ThemeToggle (+ theme.ts, the no-flash <head> script)
   i18n/
@@ -63,7 +64,7 @@ src/
     products.ts          the product list (typed), with each product's text per language
     learn.ts             the YouTube series in the Learn section (playlist, episodes)
 public/
-  brand/logo.png
+  brand/                 Tatreez logo: lockups (bilingual, en, ar), mark, app icon
   products/*.webp        product screenshots
   learn/                 series thumbnail
 ```

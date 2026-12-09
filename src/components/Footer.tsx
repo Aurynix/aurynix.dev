@@ -18,7 +18,7 @@ export function Footer({ t, products }: Props) {
       <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-4 px-6 py-7 text-sm text-subtle">
         <div className="flex flex-col gap-1">
           <span className="flex items-center gap-2.5 font-semibold text-ink">
-            <Image src="/brand/logo.png" alt="" width={24} height={24} />
+            <Image src="/brand/aurynix-mark.svg" alt="" width={24} height={24} />
             <bdi>© {year} {site.name}</bdi>
           </span>
           <span>{t.footer.builtBy}</span>

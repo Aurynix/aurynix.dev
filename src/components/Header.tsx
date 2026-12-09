@@ -22,7 +22,7 @@ export function Header({ lang, t }: Props) {
           href="#top"
           className="inline-flex min-h-11 items-center gap-2.5 text-xl font-extrabold tracking-tight text-ink"
         >
-          <Image src="/brand/logo.png" alt="" width={34} height={34} priority />
+          <Image src="/brand/aurynix-mark.svg" alt="" width={34} height={34} priority />
           {site.name}
         </a>
         <div className="flex flex-wrap items-center gap-1">
