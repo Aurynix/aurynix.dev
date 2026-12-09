@@ -9,7 +9,7 @@ export const en = {
   meta: {
     title: "Aurynix — Built carefully. Shipped for real.",
     description:
-      "Aurynix builds production AI products for sales and business teams: Pulse for lead qualification, Nexus as an AI business assistant, and Apex for ML lead scoring.",
+      "Aurynix builds software from Palestine: backends, full-stack apps, AI and machine learning, data, computer vision and technical content. Its own products, Pulse, Nexus and Apex, run live in production.",
   },
 
   skipLink: "Skip to content",
@@ -37,7 +37,7 @@ export const en = {
     headline: "Built carefully.",
     headlineAccent: "Shipped for real.",
     description:
-      "Aurynix makes AI products for sales and business teams, from Palestine. Each one runs live, with evaluation, monitoring, tests and real deployment behind it.",
+      "Aurynix builds software from Palestine: backends and full-stack apps, AI and machine learning, data, computer vision and technical content. Everything ships with tests, monitoring and real deployment behind it.",
     cta: "Explore the products",
     github: "View on GitHub",
   },
@@ -45,23 +45,22 @@ export const en = {
   // Every figure comes from a product README; update both together.
   metricsLabel: "Results",
 
-  /** Moving strip under the hero. Pauses on hover. */
+  /** Moving strip under the hero: the kinds of things Aurynix builds. Pauses on hover. */
   services: {
-    label: "What we work on",
+    label: "What we build",
     items: [
-      "LLM agents",
-      "RAG",
-      "Machine learning",
-      "MLOps",
-      "Data engineering",
-      "Data analysis",
-      "Backend & APIs",
-      "FastAPI",
-      "PostgreSQL",
-      "Docker",
-      "AWS",
-      "CI/CD",
-      "Monitoring",
+      "Backend systems & APIs",
+      "Full-stack web apps",
+      "AI assistants & agents",
+      "Chat with your documents",
+      "Machine learning models",
+      "Lead scoring & prediction",
+      "Data pipelines",
+      "Dashboards & reports",
+      "Computer vision",
+      "Telegram & web bots",
+      "Automations & integrations",
+      "Technical videos & tutorials",
     ],
   },
   metrics: [

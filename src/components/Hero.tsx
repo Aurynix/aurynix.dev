@@ -1,13 +1,14 @@
 import { site } from "@/data/site";
 import type { LocalizedProduct } from "@/data/products";
+import Image from "next/image";
 import type { Dictionary, Locale } from "@/i18n";
 import { GitHubIcon } from "./icons";
 import { Badge } from "./ui/Badge";
 import { Button } from "./ui/Button";
-import { TatreezPanel } from "./ui/TatreezPanel";
+import { StitchLine } from "./ui/StitchBand";
 
-// Hero: headline, description and buttons, with a cross-stitch panel beside
-// them on wide screens (hidden on phones and tablets).
+// Hero: headline, description and buttons, with the tatreez mark beside them
+// on wide screens (hidden on phones and tablets).
 
 type Props = { lang: Locale; t: Dictionary; products: LocalizedProduct[] };
 
@@ -38,8 +39,13 @@ export function Hero({ lang, t, products }: Props) {
           </div>
         </div>
 
-        {/* Decorative cross-stitch panel. */}
-        <TatreezPanel className="size-[400px] self-center max-lg:hidden" />
+        {/* Decorative: the tatreez mark from the logo, large. Both colour versions
+            are in the page and CSS shows the one for the current theme. */}
+        <div aria-hidden className="flex items-center justify-center gap-12 max-lg:hidden">
+          <StitchLine vertical className="h-80" />
+          <Image src="/brand/aurynix-mark.svg" alt="" width={320} height={320} priority className="size-80 dark:hidden" />
+          <Image src="/brand/aurynix-mark-on-dark.svg" alt="" width={320} height={320} className="hidden size-80 dark:block" />
+        </div>
       </div>
     </section>
   );
