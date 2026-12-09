@@ -148,7 +148,7 @@ export const ar: Dictionary = {
     thumbnailAlt: "رحلة البيانات: من محلل بيانات إلى مهندس بيانات. سلسلة مجانية بالعربي مع يزن السدة",
     // "5 من 26 حلقة". After من the count takes the singular حلقة.
     episodeCount: (n: number, planned: number) => `${n} من ${planned} حلقة`,
-    episodesLabel: "أحدث الحلقات",
+    episodesLabel: "ابدأ من هنا: أولى الحلقات",
     // TODO(ar): new link text; check it reads naturally.
     allEpisodes: (planned: number) => `كل الحلقات الـ${planned} على YouTube`,
     schedule: "حلقات جديدة كل أحد وخميس، 6 مساءً",

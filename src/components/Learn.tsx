@@ -11,8 +11,9 @@ type Props = { lang: Locale; t: Dictionary };
 export function Learn({ lang, t }: Props) {
   const l = t.learn;
   const { episodes, planned } = dataJourney;
-  // Only the newest few are listed; the rest are one click away in the playlist.
-  const latest = episodes.map((ep, i) => ({ ...ep, number: i + 1 })).slice(-3).reverse();
+  // The series is watched in order, so the first few are listed as the place to start;
+  // the rest are one click away in the playlist.
+  const first = episodes.slice(0, 3).map((ep, i) => ({ ...ep, number: i + 1 }));
   // The series is in Arabic, so its Arabic name leads on both pages.
 
   return (
@@ -63,7 +64,7 @@ export function Learn({ lang, t }: Props) {
             <p className="text-[15px] leading-relaxed text-body">{l.description}</p>
 
             <ol className="mt-4 divide-y divide-line border-y border-line" aria-label={l.episodesLabel}>
-              {latest.map((ep) => (
+              {first.map((ep) => (
                 <li key={ep.videoId}>
                   <a href={episodeUrl(ep.videoId)} className="group flex min-h-11 items-center gap-4 py-2.5">
                     <span dir="ltr" className="w-6 flex-none font-mono text-sm text-accent">

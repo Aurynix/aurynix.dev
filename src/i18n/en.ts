@@ -145,7 +145,7 @@ export const en = {
       "A free Arabic video series built around one real project on the Olist e-commerce dataset, from your first spreadsheet to production data pipelines.",
     thumbnailAlt: "The Data Journey: from data analyst to data engineer. A free Arabic series with Yazan Al-Sedih",
     episodeCount: (n: number, planned: number) => `${n} of ${planned} episodes`,
-    episodesLabel: "Latest episodes",
+    episodesLabel: "Start here: the first episodes",
     allEpisodes: (planned: number) => `All ${planned} episodes on YouTube`,
     // Keep in sync with the channel's upload schedule.
     schedule: "New episodes every Sunday & Thursday, 6 PM",
