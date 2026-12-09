@@ -40,6 +40,8 @@ export function LanguageLink({ href, path, hrefLang, label }: Props) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     // Save the choice first, so the proxy serves this language at "/" (see src/proxy.ts).
+    // No prefetch on hover: it would ask for "/" while the old choice is still
+    // saved, get "go to /ar", and the click would then go nowhere.
     document.cookie = `${LOCALE_COOKIE}=${hrefLang}; path=/; max-age=${ONE_YEAR}; samesite=lax`;
     const id = currentSection();
     router.push(id ? `${path}#${id}` : path);
@@ -50,8 +52,6 @@ export function LanguageLink({ href, path, hrefLang, label }: Props) {
       href={href}
       hrefLang={hrefLang}
       onClick={onClick}
-      onPointerEnter={() => router.prefetch(path)}
-      onFocus={() => router.prefetch(path)}
       aria-label={label}
       title={label}
       className="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-sand hover:text-ink"

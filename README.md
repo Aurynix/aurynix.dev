@@ -131,7 +131,7 @@ The site is in English and Arabic (right-to-left), each at its own URL: English 
 
 - Each language is prerendered as its own static page (`src/app/[lang]`, built as `/en` and `/ar`). `src/proxy.ts` serves the English build at `/`.
 - A visitor who opens `/` with a saved Arabic choice, or whose browser prefers Arabic, is sent to `/ar` (temporary redirect, so `/` stays the English page for search engines). Opening `/ar` saves Arabic in a `lang` cookie.
-- The globe button switches language in place, without reloading the page: it saves the choice in the `lang` cookie and navigates to `/` or `/ar` inside the app, adding the section being read as `#id` so the other language opens at the same place. Without JavaScript it is a plain link to `/ar` or `/?lang=en` (which saves English, then goes to `/`). In-app requests for `/` always get English; only full page loads of `/` are redirected to a saved or preferred language.
+- The globe button switches language in place, without reloading the page: it saves the choice in the `lang` cookie and navigates to `/` or `/ar` inside the app, adding the section being read as `#id` so the other language opens at the same place. Without JavaScript it is a plain link to `/ar` or `/?lang=en` (which saves English, then goes to `/`). Because the cookie is saved before the request, the proxy's redirect for `/` already sees the new choice.
 - `/en` links redirect to `/`.
 - Each page has its own canonical URL and `hreflang` links to the other (`x-default` is `/`); `sitemap.xml` lists both.
 - All page copy is in `src/i18n/en.ts` and `src/i18n/ar.ts`. Product text is in `src/data/products.ts`.
