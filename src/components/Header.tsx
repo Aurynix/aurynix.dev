@@ -18,7 +18,9 @@ export function Header({ lang, t }: Props) {
   // To English, go through /?lang=en so the saved Arabic choice is replaced first;
   // otherwise "/" would send the visitor straight back to /ar.
   const languageHref = other === defaultLocale ? `/?lang=${other}` : localePath(other);
-  const language = <LanguageLink href={languageHref} hrefLang={other} label={h.switchLanguage} />;
+  const language = (
+    <LanguageLink href={languageHref} path={localePath(other)} hrefLang={other} label={h.switchLanguage} />
+  );
 
   const items: MenuItem[] = [
     { href: "#products", label: h.products },

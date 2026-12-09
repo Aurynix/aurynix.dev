@@ -64,8 +64,11 @@ export function proxy(request: NextRequest) {
 
   // "/": a saved or preferred other language goes to its own page. Temporary
   // redirect, so "/" itself stays the English page for search engines.
+  // In-app navigations (the language button) ask for "/" on purpose, so they
+  // always get English; only full page loads are redirected.
+  const inApp = request.headers.has("rsc") || request.headers.has("next-router-prefetch");
   const locale = pickLocale(request);
-  if (locale !== defaultLocale) {
+  if (locale !== defaultLocale && !inApp) {
     url.pathname = localePath(locale) + (url.pathname === "/" ? "" : url.pathname);
     const response = NextResponse.redirect(url, 307);
     response.headers.set("Vary", "Accept-Language, Cookie");

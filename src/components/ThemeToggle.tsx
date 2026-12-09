@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useLayoutEffect } from "react";
 import { MoonIcon, SunIcon } from "./icons";
 import { applyTheme, DARK_QUERY, readSavedTheme, saveTheme, type Theme } from "./theme";
 
@@ -10,6 +11,15 @@ import { applyTheme, DARK_QUERY, readSavedTheme, saveTheme, type Theme } from ".
 // button is already right and nothing changes on hydration.
 
 export function ThemeToggle({ label }: { label: string }) {
+  const pathname = usePathname();
+
+  // Switching language in place re-renders <html> without the data-theme that
+  // the <head> script set, so put it back before the browser paints.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (!root.dataset.theme) applyTheme(readSavedTheme() ?? (matchMedia(DARK_QUERY).matches ? "dark" : "light"));
+  }, [pathname]);
+
   useEffect(() => {
     const media = matchMedia(DARK_QUERY);
     // Follow the device while the visitor hasn't chosen.
