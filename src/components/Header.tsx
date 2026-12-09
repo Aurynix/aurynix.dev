@@ -49,7 +49,7 @@ export function Header({ lang, t }: Props) {
             {h.github}
           </a>
           {language}
-          <ThemeToggle label={t.theme.label} />
+          <ThemeToggle labels={t.theme} />
           <a href={contact.href} className={buttonClass("ink", "ms-2")}>
             {contact.label}
           </a>
@@ -57,7 +57,7 @@ export function Header({ lang, t }: Props) {
 
         <div className="flex items-center gap-1 lg:hidden">
           {language}
-          <ThemeToggle label={t.theme.label} />
+          <ThemeToggle labels={t.theme} />
           <MobileMenu items={items} contact={contact} openLabel={h.openMenu} closeLabel={h.closeMenu} />
         </div>
       </nav>
