@@ -168,7 +168,7 @@ h3 {
 }
 
 /* Arabic: letter-spacing breaks joined script, and tight leading clips its marks.
-   :lang(ar) also covers the Arabic half of the bilingual hero on the English page. */
+   Applies to the whole Arabic page and to any Arabic text placed on the English page. */
 :lang(ar) * ,
 :lang(ar) {
   letter-spacing: 0 !important;

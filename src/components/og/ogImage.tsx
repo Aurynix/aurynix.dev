@@ -22,7 +22,7 @@ export const ogAlt = (lang: Locale) => {
 
 const colors = { bg: "#F6EFE3", ink: "#2A211C", olive: "#4F6B3A", accent: "#8B1C2C" };
 const BAND_SCALE = 2; // 32px band, 10px stitches
-const LOCKUP_HEIGHT = 106;
+const LOCKUP_HEIGHT = 128; // the monogram is about 100px tall at this height
 
 // Literal paths so the build traces only these files.
 const font = {
@@ -30,8 +30,8 @@ const font = {
   mono: () => readFile(join(process.cwd(), "src/assets/fonts/JetBrainsMono-Medium.ttf")),
 };
 const lockups = {
-  en: { file: () => readFile(join(process.cwd(), "public/brand/aurynix-lockup-en.svg")), ratio: 309.27 / 76 },
-  ar: { file: () => readFile(join(process.cwd(), "public/brand/aurynix-lockup-ar.svg")), ratio: 272.36 / 80 },
+  en: { file: () => readFile(join(process.cwd(), "public/brand/aurynix-lockup-light.svg")), ratio: 512.818 / 150 },
+  ar: { file: () => readFile(join(process.cwd(), "public/brand/aurynix-lockup-ar-light.svg")), ratio: 418.46 / 150 },
 } satisfies Record<Locale, unknown>;
 const arabicHeadline = () => readFile(join(process.cwd(), "src/assets/og/headline-ar.png"));
 const HEADLINE_SCALE = 2; // the PNG is rendered at 2x

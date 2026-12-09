@@ -1,13 +1,14 @@
 import Image from "next/image";
 
-// The Aurynix logo. Both colour versions are in the page; CSS shows the one
-// that matches <html data-theme>, so the right logo is there on first paint.
+// The Aurynix logo (Logo 2.0, stitched letters). Both colour versions are in
+// the page; CSS shows the one that matches <html data-theme>, so the right logo
+// is there on first paint.
 
 const files = {
-  bilingual: { light: "aurynix-lockup-bilingual", dark: "aurynix-lockup-bilingual-on-dark", w: 432.75, h: 76 },
-  en: { light: "aurynix-lockup-en", dark: "aurynix-lockup-en-on-dark", w: 309.27, h: 76 },
-  // ar-on-dark was made from ar.svg with the same colour swap as the other on-dark files.
-  ar: { light: "aurynix-lockup-ar", dark: "aurynix-lockup-ar-on-dark", w: 272.36, h: 80 },
+  en: { light: "aurynix-lockup-light", dark: "aurynix-lockup-dark", w: 512.818, h: 150 },
+  // TODO(logo): stand-in until the designer sends an Arabic lockup. It is the
+  // new monogram next to the Arabic word from the previous logo.
+  ar: { light: "aurynix-lockup-ar-light", dark: "aurynix-lockup-ar-dark", w: 418.46, h: 150 },
 } as const;
 
 type Props = {
@@ -18,7 +19,7 @@ type Props = {
   className?: string;
 };
 
-export function Lockup({ variant = "bilingual", height = 34, priority, className = "" }: Props) {
+export function Lockup({ variant = "en", height = 42, priority, className = "" }: Props) {
   const f = files[variant];
   const width = Math.round((f.w / f.h) * height);
 

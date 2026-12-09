@@ -27,8 +27,8 @@ export function Header({ lang, t }: Props) {
     <header className="sticky top-0 z-30 border-b border-line bg-bg">
       <nav aria-label={h.navLabel} className="relative mx-auto flex h-[72px] max-w-page items-center justify-between gap-4 px-6">
         <a href="#top" className="inline-flex min-h-11 items-center">
-          <Lockup variant={lang} height={30} priority className="sm:hidden" />
-          <Lockup variant={lang} height={34} priority className="max-sm:hidden" />
+          <Lockup variant={lang} height={38} priority className="sm:hidden" />
+          <Lockup variant={lang} height={42} priority className="max-sm:hidden" />
         </a>
 
         <div className="flex items-center gap-1 max-lg:hidden">

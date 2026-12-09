@@ -19,7 +19,7 @@ export function Footer({ lang, t, products }: Props) {
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-8 gap-y-6 px-6 py-10">
         <div className="flex flex-col gap-3">
-          <Lockup variant={lang} height={30} />
+          <Lockup variant={lang} height={38} />
           <p className="text-sm text-muted">
             <bdi>© {year} {site.name}</bdi> · {t.footer.founded}
           </p>

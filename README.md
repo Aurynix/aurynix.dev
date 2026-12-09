@@ -1,10 +1,15 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/brand/aurynix-lockup-dark.svg">
+  <img src="public/brand/aurynix-lockup-light.svg" alt="Aurynix" height="72">
+</picture>
+
 # aurynix.dev
 
 The Aurynix company website: a single static landing page, in English and Arabic, that explains what Aurynix is, which products it has, and how to open them.
 
 Built with **Next.js 16** (App Router, fully static), **Tailwind CSS 4** and **TypeScript**. Deployed on **Vercel** from `main`.
 
-There is no database, auth or contact form. The only server code is the email auto-reply webhook, and the only client-side JavaScript of our own is the theme button.
+There is no database, auth or contact form. The only server code is the email auto-reply webhook, and the only client-side JavaScript of our own is the theme button and the moving services strip.
 
 ## Run it locally
 
@@ -65,7 +70,7 @@ src/
     products.ts          the product list (typed), with each product's text per language
     learn.ts             the YouTube series in the Learn section (playlist, episodes)
 public/
-  brand/                 Tatreez logo: lockups (bilingual, en, ar), mark, app icon
+  brand/                 Logo 2.0 (stitched letters): lockups (en, ar), wordmark, display, monogram, app icon
   products/*.webp        product screenshots
   learn/                 series cover
 scripts/
