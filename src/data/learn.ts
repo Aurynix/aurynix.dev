@@ -16,7 +16,7 @@ const playlistId = "PLCrS4DddAVoc";
 export const dataJourney = {
   playlist: `https://www.youtube.com/playlist?list=${playlistId}`,
   /** Series cover (1280×720). */
-  thumbnail: "/learn/data-journey-cover.png",
+  thumbnail: "/learn/data-journey-cover-2.png",
   episodes: [
     {
       videoId: "bB9zBMttS1w",
