@@ -50,9 +50,13 @@ export const en = {
   services: {
     label: "What we work on",
     items: [
+      "AI",
+      "Gen AI",
+      "Agentic AI",
+      "LLM",
+      "RAG",
       "AI products",
       "Machine learning",
-      "LLM agents",
       "Data engineering",
       "Data analysis",
       "Backend & APIs",

@@ -45,9 +45,13 @@ export const ar: Dictionary = {
   services: {
     label: "شو منشتغل عليه",
     items: [
+      "ذكاء اصطناعي",
+      "Gen AI",
+      "Agentic AI",
+      "LLM",
+      "RAG",
       "منتجات ذكاء اصطناعي",
       "تعلّم الآلة",
-      "وكلاء LLM",
       "هندسة البيانات",
       "تحليل البيانات",
       "Backend و APIs",
