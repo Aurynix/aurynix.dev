@@ -10,25 +10,26 @@ type Props = { lang: Locale; t: Dictionary };
 
 export function Learn({ lang, t }: Props) {
   const l = t.learn;
-  const { episodes } = dataJourney;
+  const { episodes, planned } = dataJourney;
+  const left = Math.max(planned - episodes.length, 0);
   // The series is in Arabic, so its Arabic name leads on both pages.
 
   return (
     <section id="learn" aria-labelledby="learn-title" className="mt-24 border-y border-line bg-sunk sm:mt-32">
-      <div className="mx-auto max-w-page px-6 py-20 sm:py-28">
+      <div className="mx-auto max-w-page px-6 pt-20 pb-14 sm:pt-28 sm:pb-16">
         <SectionHeader id="learn-title" label={l.eyebrow} title={l.title} />
 
         <article
           aria-labelledby="series-title"
-          className="mt-14 grid items-start gap-10 rounded-card border border-line bg-bg p-6 sm:p-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14"
+          className="mt-14 grid items-start gap-10 rounded-card border border-line bg-bg p-6 sm:p-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-14"
         >
-          <a href={dataJourney.playlist} className="group relative block overflow-hidden rounded-[16px] border border-line">
+          <a href={dataJourney.playlist} className="group relative block overflow-hidden rounded-[16px] border border-line lg:self-center">
             <Image
               src={dataJourney.thumbnail}
               alt={l.thumbnailAlt}
               width={1280}
               height={720}
-              sizes="(min-width: 1024px) 560px, 100vw"
+              sizes="(min-width: 1024px) 620px, 100vw"
               className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
             />
             {/* In the cover's empty lower band, between the chart (left) and the text (right).
@@ -38,7 +39,7 @@ export function Learn({ lang, t }: Props) {
             </span>
             {/* Hidden on phones, where it would cover the cover's text; the list below shows the episodes. */}
             <span className="label-mono absolute right-3 bottom-3 rounded-full bg-ink px-3 py-1.5 text-bg max-sm:hidden">
-              {l.episodeCount(episodes.length)}
+              {l.episodeCount(episodes.length, planned)}
             </span>
             <span className="sr-only">{l.watch}</span>
           </a>
@@ -79,7 +80,7 @@ export function Learn({ lang, t }: Props) {
             <p className="mt-2 flex items-start gap-3.5 rounded-field border border-dashed border-muted/50 px-4 py-3 text-[15px] text-body">
               <CalendarIcon className="mt-0.5 size-5 flex-none text-accent" />
               <span>
-                <span className="font-semibold text-ink">{l.moreComing}</span> {l.schedule}
+                <span className="font-semibold text-ink">{l.moreComing(left)}</span> {l.schedule}
               </span>
             </p>
 

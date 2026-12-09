@@ -15,6 +15,9 @@ import { LiftBars } from "./visuals/LiftBars";
 type Props = { product: LocalizedProduct; index: number; t: Dictionary };
 
 const smallSecondary = buttonClass("secondary", "px-5 text-[15px]");
+// Same look as the "See a screenshot" button in ScreenshotDialog.
+const textLink =
+  "inline-flex min-h-11 items-center gap-2 rounded-full text-[15px] font-semibold text-accent underline-offset-4 hover:underline";
 
 /** The illustration for each product; products without one show their screenshot instead. */
 function visualFor(slug: string, v: Dictionary["visuals"]): ReactNode {
@@ -70,19 +73,8 @@ export function ProductCard({ product, index, t }: Props) {
               <span className="sr-only">{p.linkFor(name)}</span>
             </a>
           )}
-          {links.docs && (
-            <a href={links.docs} className={smallSecondary}>
-              {p.apiDocs} <ExternalIcon className="size-4" />
-              <span className="sr-only">{p.linkFor(name)}</span>
-            </a>
-          )}
-          {links.github && (
-            <a href={links.github} className={smallSecondary}>
-              <GitHubIcon className="size-4" /> {p.github}
-              <span className="sr-only">{p.repoFor(name)}</span>
-            </a>
-          )}
         </div>
+        {/* Secondary links as small text links, so the buttons above stay on one line. */}
         <div className="mt-3 flex flex-wrap items-center gap-x-5">
           <ScreenshotDialog
             {...image}
@@ -91,6 +83,18 @@ export function ProductCard({ product, index, t }: Props) {
             closeLabel={p.close}
             productName={name}
           />
+          {links.docs && (
+            <a href={links.docs} className={textLink}>
+              {p.apiDocs} <ExternalIcon className="size-4" />
+              <span className="sr-only">{p.linkFor(name)}</span>
+            </a>
+          )}
+          {links.github && (
+            <a href={links.github} className={textLink}>
+              <GitHubIcon className="size-4" /> {p.github}
+              <span className="sr-only">{p.repoFor(name)}</span>
+            </a>
+          )}
         </div>
 
         {note && <p className="mt-2 text-sm text-muted">{note}</p>}

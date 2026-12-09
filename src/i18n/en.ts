@@ -3,8 +3,6 @@
 // Each page shows one language only: the English page uses this file, the
 // Arabic page uses ar.ts.
 
-const numberWords = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
-
 export const en = {
   meta: {
     title: "Aurynix — Built carefully. Shipped for real.",
@@ -32,8 +30,8 @@ export const en = {
   },
 
   hero: {
-    allLive: (n: number) => `${numberWords[n] ?? n} products, all live in production`,
-    someLive: (n: number) => `${n} live in production`,
+    allLive: (n: number) => `${n} live products · open for new projects`,
+    someLive: (n: number) => `${n} live in production · open for new projects`,
     headline: "Built carefully.",
     headlineAccent: "Shipped for real.",
     description:
@@ -147,9 +145,9 @@ export const en = {
     description:
       "A free Arabic video series built around one real project on the Olist e-commerce dataset, from your first spreadsheet to production data pipelines.",
     thumbnailAlt: "The Data Journey: from data analyst to data engineer. A free Arabic series with Yazan Al-Sedih",
-    episodeCount: (n: number) => `${n} episodes`,
+    episodeCount: (n: number, planned: number) => `${n} of ${planned} episodes`,
     episodesLabel: "Episodes out now",
-    moreComing: "More episodes on the way.",
+    moreComing: (left: number) => (left > 0 ? `${left} more episodes on the way.` : "The full series is out."),
     // Keep in sync with the channel's upload schedule.
     schedule: "New episodes every Sunday and Thursday at 6 PM.",
     watch: "Watch the series",

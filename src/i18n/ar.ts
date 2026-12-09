@@ -29,12 +29,11 @@ export const ar: Dictionary = {
   },
 
   hero: {
-    // Counted noun: منتجان for 2, منتجات for 3–10, منتجًا for 11 and up.
+    // TODO(ar): new badge wording, as given; check it reads naturally.
+    // Arabic-Indic digits (٣) as written. Counted noun: منتجات for 3–10, منتج otherwise.
     allLive: (n: number) =>
-      n === 2
-        ? "منتجان، كلاهما يعمل فعليًا في بيئة الإنتاج"
-        : `${n} ${n <= 10 ? "منتجات" : "منتجًا"}، جميعها تعمل فعليًا في بيئة الإنتاج`,
-    someLive: (n: number) => `${n} قيد التشغيل الفعلي`,
+      `${n.toLocaleString("ar-EG")} ${n >= 3 && n <= 10 ? "منتجات" : "منتج"} شغّالة · متاحين لمشاريع جديدة`,
+    someLive: (n: number) => `${n.toLocaleString("ar-EG")} قيد التشغيل · متاحين لمشاريع جديدة`,
     // TODO(ar): new general headline (matches "Built carefully. Shipped for real."); check the tone.
     headline: "نبني بعناية.",
     headlineAccent: "ونُطلق فعلًا.",
@@ -148,10 +147,12 @@ export const ar: Dictionary = {
     description:
       "سلسلة فيديو عربية مجانية مبنية حول مشروع حقيقي واحد على بيانات Olist للتجارة الإلكترونية، من أول جدول بيانات حتى خطوط بيانات تعمل في بيئة الإنتاج.",
     thumbnailAlt: "رحلة البيانات: من محلل بيانات إلى مهندس بيانات. سلسلة مجانية بالعربي مع يزن السدة",
-    // Arabic counted nouns: plural (حلقات) for 3–10, singular (حلقة) otherwise.
-    episodeCount: (n: number) => `${n} ${n >= 3 && n <= 10 ? "حلقات" : "حلقة"}`,
+    // "5 من 26 حلقة". After من the count takes the singular حلقة.
+    episodeCount: (n: number, planned: number) => `${n} من ${planned} حلقة`,
     episodesLabel: "الحلقات المتاحة",
-    moreComing: "المزيد من الحلقات في الطريق.",
+    // Counted noun: حلقات for 3–10, حلقة otherwise (حلقة أخرى / حلقتان أخريان are rare edge cases).
+    moreComing: (left: number) =>
+      left > 0 ? `${left} ${left >= 3 && left <= 10 ? "حلقات أخرى" : "حلقة أخرى"} في الطريق.` : "السلسلة كاملة متاحة الآن.",
     schedule: "حلقات جديدة كل أحد وخميس الساعة 6 مساءً.",
     watch: "شاهد السلسلة",
     subscribe: "اشترك",

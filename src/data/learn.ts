@@ -33,7 +33,19 @@ export const dataJourney = {
       duration: "2:36",
       title: { en: "Cleaning your data in Excel", ar: "تنظيف البيانات بالـ Excel" },
     },
+    {
+      videoId: "QYxS-SRYQ5o",
+      duration: "2:21",
+      title: { en: "Pivot tables and asking the right questions", ar: "الـ Pivot Tables والأسئلة الصح" },
+    },
+    {
+      videoId: "xcqNgvi1dqY",
+      duration: "2:15",
+      title: { en: "Learn SQL from scratch", ar: "تعلم SQL من الصفر" },
+    },
   ] satisfies Episode[],
+  /** Episodes planned for the whole series. */
+  planned: 26,
 };
 
 export const episodeUrl = (videoId: string) =>

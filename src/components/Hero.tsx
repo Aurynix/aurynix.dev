@@ -1,11 +1,14 @@
 import { site } from "@/data/site";
 import type { LocalizedProduct } from "@/data/products";
-import Image from "next/image";
 import type { Dictionary, Locale } from "@/i18n";
 import { GitHubIcon } from "./icons";
 import { Badge } from "./ui/Badge";
 import { Button } from "./ui/Button";
 import { StitchLine } from "./ui/StitchBand";
+import { monogramStitches } from "./hero/monogram";
+import { StitchMark } from "./hero/StitchMark";
+
+const stitches = monogramStitches();
 
 // Hero: headline, description and buttons, with the stitched monogram beside them
 // on wide screens (hidden on phones and tablets).
@@ -39,12 +42,11 @@ export function Hero({ lang, t, products }: Props) {
           </div>
         </div>
 
-        {/* Decorative: the logo's stitched "A" monogram, large. Both colour versions
-            are in the page and CSS shows the one for the current theme. */}
+        {/* Decorative: the logo's stitched "A" monogram, large, stitched in on load.
+            Colours follow the theme through CSS. */}
         <div aria-hidden className="flex items-center justify-center gap-12 max-lg:hidden">
           <StitchLine vertical className="h-80" />
-          <Image src="/brand/aurynix-monogram-light.svg" alt="" width={320} height={320} priority className="size-80 dark:hidden" />
-          <Image src="/brand/aurynix-monogram-dark.svg" alt="" width={320} height={320} className="hidden size-80 dark:block" />
+          <StitchMark stitches={stitches} size={320} />
         </div>
       </div>
     </section>

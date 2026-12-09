@@ -10,7 +10,7 @@ type Props = { t: Dictionary };
 
 export function Contact({ t }: Props) {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-page px-6 py-24 sm:py-32">
+    <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-page px-6 pt-14 pb-24 sm:pt-16 sm:pb-32">
       <div className="rounded-panel bg-fill">
         <div className="flex flex-wrap items-center justify-between gap-10 px-6 py-14 sm:px-14 sm:py-16">
           <div className="min-w-0 flex-[1_1_480px]">
