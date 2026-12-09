@@ -48,13 +48,14 @@ src/
     [lang]/
       layout.tsx         <html lang dir>, fonts, metadata (title, canonical, hreflang, Open Graph)
       page.tsx           the page: puts the sections in order
-      opengraph-image.tsx, twitter-image.tsx   1200×630 social card, drawn at build time
+      opengraph-image.tsx, twitter-image.tsx   1200×630 social card per language, drawn at build time
     api/inbound/route.ts Resend webhook: auto-reply to mail sent to hello@aurynix.dev
     sitemap.ts           /sitemap.xml
     robots.ts            /robots.txt
     icon.svg, apple-icon.png, favicon.ico, manifest.ts
   assets/fonts/          static TTFs used only by the social card
-  components/            Header, Hero, Metrics, Products, ProductCard, HowItsBuilt, Learn, Contact, Footer,
+  assets/og/             headline-ar.png: the Arabic card's headline (regenerate with the script below)
+  components/            Header, Hero, ServicesMarquee, Metrics, Products, ProductCard, HowItsBuilt, Learn, Contact, Footer,
                          ThemeToggle (+ theme.ts, the no-flash <head> script)
   i18n/
     config.ts            supported languages
@@ -66,7 +67,9 @@ src/
 public/
   brand/                 Tatreez logo: lockups (bilingual, en, ar), mark, app icon
   products/*.webp        product screenshots
-  learn/                 series thumbnail
+  learn/                 series cover
+scripts/
+  og-arabic-headline.mjs re-renders assets/og/headline-ar.png after hero text changes in ar.ts
 ```
 
 ## Add or change a product

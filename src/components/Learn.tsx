@@ -33,10 +33,11 @@ export function Learn({ lang, t }: Props) {
             />
             {/* In the cover's empty lower band, between the chart (left) and the text (right).
                 Physical positions: the cover is not mirrored on the Arabic page. */}
-            <span className="absolute bottom-3 left-[47%] grid size-11 -translate-x-1/2 place-items-center rounded-full bg-fill text-on-fill transition-transform group-hover:scale-110 motion-reduce:transition-none sm:bottom-4 sm:size-14">
-              <PlayIcon className="size-5 translate-x-0.5 sm:size-6" />
+            <span className="absolute bottom-2 left-[47%] grid size-9 -translate-x-1/2 place-items-center rounded-full bg-fill text-on-fill transition-transform group-hover:scale-110 motion-reduce:transition-none sm:bottom-4 sm:size-14">
+              <PlayIcon className="size-4 translate-x-0.5 sm:size-6" />
             </span>
-            <span className="label-mono absolute right-3 bottom-3 rounded-full bg-ink px-3 py-1.5 text-bg">
+            {/* Hidden on phones, where it would cover the cover's text; the list below shows the episodes. */}
+            <span className="label-mono absolute right-3 bottom-3 rounded-full bg-ink px-3 py-1.5 text-bg max-sm:hidden">
               {l.episodeCount(episodes.length)}
             </span>
             <span className="sr-only">{l.watch}</span>

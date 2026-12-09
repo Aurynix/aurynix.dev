@@ -2,25 +2,54 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { STITCH, stitchTile } from "@/components/ui/stitch";
+import { getDictionary, localeMeta, type Locale } from "@/i18n";
 
 // Shared by src/app/[lang]/opengraph-image.tsx and twitter-image.tsx.
+// One card per language: the English card has the English lockup and line,
+// the Arabic card the Arabic lockup and line in Reem Kufi, right-aligned.
+// Satori can't shape Reem Kufi, so the Arabic line is a pre-rendered image:
+// src/assets/og/headline-ar.png, made by scripts/og-arabic-headline.mjs from
+// hero.headline + hero.headlineAccent in ar.ts. Re-run it after changing them.
 // Colours are the light-theme tokens from globals.css; CSS variables don't
 // exist inside the image renderer, so they are repeated here on purpose.
 
 export const ogSize = { width: 1200, height: 630 };
-export const ogAlt = "Aurynix: Built carefully. Shipped for real.";
+
+export const ogAlt = (lang: Locale) => {
+  const h = getDictionary(lang).hero;
+  return `Aurynix: ${h.headline} ${h.headlineAccent}`;
+};
 
 const colors = { bg: "#F6EFE3", ink: "#2A211C", olive: "#4F6B3A", accent: "#8B1C2C" };
 const BAND_SCALE = 2; // 32px band, 10px stitches
+const LOCKUP_HEIGHT = 106;
 
-export async function renderOgImage() {
-  const [lockup, display, mono] = await Promise.all([
-    // Literal paths so the build traces only these three files.
-    readFile(join(process.cwd(), "public/brand/aurynix-lockup-bilingual.svg")),
-    readFile(join(process.cwd(), "src/assets/fonts/BricolageGrotesque-ExtraBold.ttf")),
-    readFile(join(process.cwd(), "src/assets/fonts/JetBrainsMono-Medium.ttf")),
+// Literal paths so the build traces only these files.
+const font = {
+  display: () => readFile(join(process.cwd(), "src/assets/fonts/BricolageGrotesque-ExtraBold.ttf")),
+  mono: () => readFile(join(process.cwd(), "src/assets/fonts/JetBrainsMono-Medium.ttf")),
+};
+const lockups = {
+  en: { file: () => readFile(join(process.cwd(), "public/brand/aurynix-lockup-en.svg")), ratio: 309.27 / 76 },
+  ar: { file: () => readFile(join(process.cwd(), "public/brand/aurynix-lockup-ar.svg")), ratio: 272.36 / 80 },
+} satisfies Record<Locale, unknown>;
+const arabicHeadline = () => readFile(join(process.cwd(), "src/assets/og/headline-ar.png"));
+const HEADLINE_SCALE = 2; // the PNG is rendered at 2x
+
+/** Width and height from a PNG's header. */
+const pngSize = (png: Buffer) => ({ width: png.readUInt32BE(16), height: png.readUInt32BE(20) });
+
+export async function renderOgImage(lang: Locale) {
+  const rtl = localeMeta[lang].dir === "rtl";
+  const { headline, headlineAccent } = getDictionary(lang).hero;
+  const [lockup, display, mono, arLine] = await Promise.all([
+    lockups[lang].file(),
+    font.display(),
+    font.mono(),
+    rtl ? arabicHeadline() : null,
   ]);
   const lockupSrc = `data:image/svg+xml;base64,${lockup.toString("base64")}`;
+  const lockupWidth = Math.round(lockups[lang].ratio * LOCKUP_HEIGHT);
 
   const s = BAND_SCALE;
   const tiles = Math.ceil(ogSize.width / (STITCH.tileWidth * s));
@@ -46,24 +75,44 @@ export async function renderOgImage() {
         <div style={{ position: "relative", display: "flex", height: STITCH.height * s, marginTop: 28 }}>
           {stitches}
         </div>
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", flexGrow: 1, padding: "0 88px" }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: rtl ? "flex-end" : "flex-start",
+            flexGrow: 1,
+            padding: "0 88px",
+          }}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse needs a plain <img> */}
-          <img src={lockupSrc} width={606} height={106} alt="" />
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              marginTop: 56,
-              fontFamily: "Bricolage",
-              fontSize: 84,
-              lineHeight: 1.02,
-              letterSpacing: "-0.035em",
-              color: colors.ink,
-            }}
-          >
-            <span>Built carefully.</span>
-            <span>Shipped for real.</span>
-          </div>
+          <img src={lockupSrc} width={lockupWidth} height={LOCKUP_HEIGHT} alt="" />
+          {arLine ? (
+            // eslint-disable-next-line @next/next/no-img-element -- ImageResponse needs a plain <img>
+            <img
+              src={`data:image/png;base64,${arLine.toString("base64")}`}
+              width={pngSize(arLine).width / HEADLINE_SCALE}
+              height={pngSize(arLine).height / HEADLINE_SCALE}
+              alt=""
+              style={{ marginTop: 24 }}
+            />
+          ) : (
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                marginTop: 56,
+                fontFamily: "Bricolage",
+                fontSize: 84,
+                lineHeight: 1.02,
+                letterSpacing: "-0.035em",
+                color: colors.ink,
+              }}
+            >
+              <span>{headline}</span>
+              <span>{headlineAccent}</span>
+            </div>
+          )}
           <div style={{ marginTop: 32, fontFamily: "JetBrains", fontSize: 24, letterSpacing: "0.08em", color: colors.olive }}>
             AURYNIX.DEV
           </div>

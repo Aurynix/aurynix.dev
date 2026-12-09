@@ -41,8 +41,15 @@ export function proxy(request: NextRequest) {
     return isLocale(requested) ? remember(response, requested) : response;
   }
 
+  const [, first, second] = url.pathname.split("/");
+
+  // Link-preview images are per language and live at /en/… and /ar/…: serve them
+  // as they are. Crawlers don't keep cookies, so a redirect would lose the language.
+  if (isLocale(first) && (second === "opengraph-image" || second === "twitter-image")) {
+    return NextResponse.next();
+  }
+
   // Old or typed /en, /ar links: save that language and drop it from the URL.
-  const first = url.pathname.split("/")[1];
   if (isLocale(first)) {
     url.pathname = url.pathname.slice(first.length + 1) || "/";
     return remember(NextResponse.redirect(url, 308), first);
