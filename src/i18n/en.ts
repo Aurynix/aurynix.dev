@@ -9,7 +9,7 @@ export const en = {
   meta: {
     title: "Aurynix — Built carefully. Shipped for real.",
     description:
-      "Aurynix builds software from Palestine: backends, full-stack apps, AI and machine learning, data, computer vision and technical content. Its own products, Pulse, Nexus and Apex, run live in production.",
+      "Aurynix builds software: backends, full-stack apps, AI and machine learning, data, computer vision and technical content. Its own products, Pulse, Nexus and Apex, run live in production.",
   },
 
   skipLink: "Skip to content",
@@ -37,7 +37,7 @@ export const en = {
     headline: "Built carefully.",
     headlineAccent: "Shipped for real.",
     description:
-      "Aurynix builds software from Palestine: backends and full-stack apps, AI and machine learning, data, computer vision and technical content. Everything ships with tests, monitoring and real deployment behind it.",
+      "Aurynix builds software: backends and full-stack apps, AI and machine learning, data, computer vision and technical content. Everything ships with tests, monitoring and real deployment behind it.",
     cta: "Explore the products",
     github: "View on GitHub",
   },
