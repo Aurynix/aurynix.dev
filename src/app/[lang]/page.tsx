@@ -38,7 +38,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Learn lang={lang} t={t} />
         <Contact t={t} />
       </main>
-      <Footer lang={lang} t={t} products={products} />
+      <Footer lang={lang} t={t} />
     </>
   );
 }
