@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { dataJourney, episodeUrl, youtube } from "@/data/learn";
-import { getDictionary, type Dictionary, type Locale } from "@/i18n";
+import type { Dictionary, Locale } from "@/i18n";
 import { CalendarIcon, ExternalIcon, PlayIcon, YouTubeIcon } from "./icons";
 import { buttonClass } from "./ui/Button";
 import { Badge } from "./ui/Badge";
@@ -12,8 +12,6 @@ export function Learn({ lang, t }: Props) {
   const l = t.learn;
   const { episodes } = dataJourney;
   // The series is in Arabic, so its Arabic name leads on both pages.
-  const arName = getDictionary("ar").learn.seriesName;
-  const enName = getDictionary("en").learn.seriesName;
 
   return (
     <section id="learn" aria-labelledby="learn-title" className="mt-24 border-y border-line bg-sunk sm:mt-32">
@@ -24,7 +22,7 @@ export function Learn({ lang, t }: Props) {
           aria-labelledby="series-title"
           className="mt-14 grid items-start gap-10 rounded-card border border-line bg-bg p-6 sm:p-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14"
         >
-          <a href={dataJourney.playlist} className="group relative block overflow-hidden rounded-[16px]">
+          <a href={dataJourney.playlist} className="group relative block overflow-hidden rounded-[16px] border border-line">
             <Image
               src={dataJourney.thumbnail}
               alt={l.thumbnailAlt}
@@ -33,11 +31,12 @@ export function Learn({ lang, t }: Props) {
               sizes="(min-width: 1024px) 560px, 100vw"
               className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
             />
-            {/* Physical left: the thumbnail is not mirrored, and its title sits on the right. */}
-            <span className="absolute bottom-4 left-4 grid size-14 place-items-center rounded-full bg-accent text-on-accent transition-transform group-hover:scale-110 motion-reduce:transition-none">
-              <PlayIcon className="size-6 translate-x-0.5" />
+            {/* In the cover's empty lower band, between the chart (left) and the text (right).
+                Physical positions: the cover is not mirrored on the Arabic page. */}
+            <span className="absolute bottom-3 left-[47%] grid size-11 -translate-x-1/2 place-items-center rounded-full bg-fill text-on-fill transition-transform group-hover:scale-110 motion-reduce:transition-none sm:bottom-4 sm:size-14">
+              <PlayIcon className="size-5 translate-x-0.5 sm:size-6" />
             </span>
-            <span className="label-mono absolute end-3 bottom-3 rounded-full bg-ink px-3 py-1.5 text-bg">
+            <span className="label-mono absolute right-3 bottom-3 rounded-full bg-ink px-3 py-1.5 text-bg">
               {l.episodeCount(episodes.length)}
             </span>
             <span className="sr-only">{l.watch}</span>
@@ -51,13 +50,8 @@ export function Learn({ lang, t }: Props) {
                 </Badge>
               ))}
             </div>
-            <h3 id="series-title" className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <span lang="ar" dir="rtl" className="font-ar-display text-[clamp(2.25rem,1.8rem+1.6vw,3rem)] leading-[1.3] font-bold text-ink">
-                {arName}
-              </span>
-              <span lang="en" className="font-display text-2xl font-bold text-muted">
-                {enName}
-              </span>
+            <h3 id="series-title" className="mt-5 text-h3 text-ink">
+              {l.seriesName}
             </h3>
             <p className="mt-2 text-lead font-semibold text-body">{l.seriesTagline}</p>
             <p className="mt-4 text-copy text-body">{l.description}</p>

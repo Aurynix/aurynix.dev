@@ -1,9 +1,7 @@
 // English copy for the whole page. ar.ts must have the same shape (TypeScript checks it).
 // Product copy lives with each product in src/data/products.ts.
-//
-// "echo" strings are shown on the *other* language's page, in this language:
-// the English page shows ar.hero.echo, ar.products.echo and ar.contact.echo
-// (marked lang="ar"), and the Arabic page shows these English ones.
+// Each page shows one language only: the English page uses this file, the
+// Arabic page uses ar.ts.
 
 const numberWords = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
 
@@ -23,9 +21,7 @@ export const en = {
     learn: "Learn",
     github: "GitHub",
     contact: "Get in touch",
-    /** Visible label of the language link, written in the language it switches to. */
-    language: "عربي",
-    /** Tooltip and screen-reader label for the language link. */
+    /** Label of the globe (language) button: tooltip and screen-reader name. */
     switchLanguage: "Switch to Arabic (العربية)",
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -45,15 +41,28 @@ export const en = {
     cta: "Explore the products",
     github: "View on GitHub",
     /** The second hero column on the Arabic page. */
-    echo: {
-      kicker: "AI for sales and business teams",
-      headline: "Built carefully. Shipped for real.",
-      body: "Products that understand Arabic and English from day one, and work for real customers. Not a demo.",
-    },
   },
 
   // Every figure comes from a product README; update both together.
   metricsLabel: "Results",
+
+  /** Moving strip under the hero. Pauses on hover. */
+  services: {
+    label: "What we work on",
+    items: [
+      "AI products",
+      "Machine learning",
+      "LLM agents",
+      "Data engineering",
+      "Data analysis",
+      "Backend & APIs",
+      "AWS",
+      "MLOps",
+      "Docker",
+      "CI/CD",
+      "Monitoring",
+    ],
+  },
   metrics: [
     { value: "2.2×", label: "more buyers found than random ordering", product: "Apex" },
     { value: "43%", label: "of buyers sit in the top 20% of scored leads", product: "Apex" },
@@ -64,7 +73,6 @@ export const en = {
   products: {
     eyebrow: "The products",
     title: "Products that help teams act on the right thing first.",
-    echo: "Three products. Each one solves one problem, and solves it well.",
     liveApp: "Live app",
     apiDocs: "API docs",
     watchDemo: "Watch demo",
@@ -138,7 +146,7 @@ export const en = {
     seriesTagline: "From data analyst to data engineer",
     description:
       "A free Arabic video series built around one real project on the Olist e-commerce dataset, from your first spreadsheet to production data pipelines.",
-    thumbnailAlt: "The Data Journey, episode 1: What is data analysis?",
+    thumbnailAlt: "The Data Journey: from data analyst to data engineer. A free Arabic series with Yazan Al-Sedih",
     episodeCount: (n: number) => `${n} episodes`,
     episodesLabel: "Episodes out now",
     moreComing: "More episodes on the way.",
@@ -150,7 +158,6 @@ export const en = {
 
   contact: {
     title: "Have a workflow AI should be handling?",
-    echo: "Tell us what takes up your team's time.",
     body: "Tell us what your team spends its time on, and we'll get back to you.",
   },
 

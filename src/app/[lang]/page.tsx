@@ -2,13 +2,14 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Metrics } from "@/components/Metrics";
+import { ServicesMarquee } from "@/components/ServicesMarquee";
 import { Products } from "@/components/Products";
 import { HowItsBuilt } from "@/components/HowItsBuilt";
 import { Learn } from "@/components/Learn";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { getProducts } from "@/data/products";
-import { getDictionary, isLocale, locales } from "@/i18n";
+import { getDictionary, isLocale } from "@/i18n";
 import { StitchBand } from "@/components/ui/StitchBand";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -16,9 +17,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   if (!isLocale(lang)) notFound();
 
   const t = getDictionary(lang);
-  // The other language: its "echo" lines appear next to this page's copy.
-  const other = locales.find((l) => l !== lang)!;
-  const o = getDictionary(other);
   const products = getProducts(lang);
 
   return (
@@ -32,12 +30,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <StitchBand />
       <Header lang={lang} t={t} />
       <main id="main">
-        <Hero lang={lang} t={t} other={other} o={o} products={products} />
+        <Hero lang={lang} t={t} products={products} />
+        <ServicesMarquee label={t.services.label} items={t.services.items} />
         <Metrics t={t} />
-        <Products t={t} other={other} o={o} products={products} />
+        <Products t={t} products={products} />
         <HowItsBuilt t={t} />
         <Learn lang={lang} t={t} />
-        <Contact t={t} other={other} o={o} />
+        <Contact t={t} />
       </main>
       <Footer lang={lang} t={t} products={products} />
     </>

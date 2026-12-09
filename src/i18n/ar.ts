@@ -19,7 +19,6 @@ export const ar: Dictionary = {
     learn: "تعلّم",
     github: "GitHub",
     contact: "تواصل معنا",
-    language: "English",
     switchLanguage: "التبديل إلى الإنجليزية (English)",
     openMenu: "افتح القائمة",
     closeMenu: "أغلق القائمة",
@@ -38,14 +37,27 @@ export const ar: Dictionary = {
       "Aurynix مجموعة من منتجات الذكاء الاصطناعي الجاهزة للإنتاج لفرق المبيعات والأعمال. كل منتج يعمل فعليًا، مع التقييم والمراقبة والاختبارات والنشر الحقيقي.",
     cta: "استكشف المنتجات",
     github: "عرض على GitHub",
-    echo: {
-      kicker: "ذكاء اصطناعي لفرق المبيعات والأعمال",
-      headline: "مبني بإتقان. شغّال بجد.",
-      body: "منتجات بتفهم العربي والإنجليزي من أول يوم، وبتشتغل فعلياً عند زباين حقيقيين، مش عرض تجريبي.",
-    },
   },
 
   metricsLabel: "النتائج",
+
+  // TODO(ar): check the service names read naturally.
+  services: {
+    label: "شو منشتغل عليه",
+    items: [
+      "منتجات ذكاء اصطناعي",
+      "تعلّم الآلة",
+      "وكلاء LLM",
+      "هندسة البيانات",
+      "تحليل البيانات",
+      "Backend و APIs",
+      "AWS",
+      "MLOps",
+      "Docker",
+      "CI/CD",
+      "المراقبة",
+    ],
+  },
   metrics: [
     { value: "2.2×", label: "مشترون أكثر مقارنةً بالترتيب العشوائي", product: "Apex" },
     { value: "43%", label: "من المشترين ضمن أعلى 20% من العملاء المُقيَّمين", product: "Apex" },
@@ -56,7 +68,6 @@ export const ar: Dictionary = {
   products: {
     eyebrow: "المنتجات",
     title: "منتجات تساعد الفرق على البدء بالأهم أولًا.",
-    echo: "ثلاث منتجات، كل واحد بيحل مشكلة وحدة وبيحلها منيح.",
     liveApp: "التطبيق المباشر",
     apiDocs: "توثيق API",
     watchDemo: "شاهد العرض",
@@ -129,7 +140,7 @@ export const ar: Dictionary = {
     seriesTagline: "من محلل بيانات إلى مهندس بيانات",
     description:
       "سلسلة فيديو عربية مجانية مبنية حول مشروع حقيقي واحد على بيانات Olist للتجارة الإلكترونية، من أول جدول بيانات حتى خطوط بيانات تعمل في بيئة الإنتاج.",
-    thumbnailAlt: "رحلة البيانات، الحلقة 1: شو يعني تحليل بيانات؟",
+    thumbnailAlt: "رحلة البيانات: من محلل بيانات إلى مهندس بيانات. سلسلة مجانية بالعربي مع يزن السدة",
     // Arabic counted nouns: plural (حلقات) for 3–10, singular (حلقة) otherwise.
     episodeCount: (n: number) => `${n} ${n >= 3 && n <= 10 ? "حلقات" : "حلقة"}`,
     episodesLabel: "الحلقات المتاحة",
@@ -141,13 +152,12 @@ export const ar: Dictionary = {
 
   contact: {
     title: "لديك سير عمل يجب أن يتولاه الذكاء الاصطناعي؟",
-    echo: "احكيلنا شو بياخد وقت فريقك.",
     body: "أخبرنا بما يستهلك وقت فريقك، وسنعود إليك.",
   },
 
   footer: {
     navLabel: "روابط التذييل",
-    founded: "أسّسها يزن السديح", // TODO(ar): confirm the Arabic spelling of the founder's name
+    founded: "أسّسها يزن السدة", // spelling as on the Data Journey cover
     portfolio: "معرض أعمال المؤسس",
     youtube: "YouTube",
   },

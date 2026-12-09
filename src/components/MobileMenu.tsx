@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 
 // The ☰ menu shown below the lg breakpoint. Closes on Escape and when a link is used.
 
-export type MenuItem = { href: string; label: string; lang?: string; hrefLang?: string; title?: string };
+export type MenuItem = { href: string; label: string };
 
 type Props = { items: MenuItem[]; contact: MenuItem; openLabel: string; closeLabel: string };
 
@@ -46,9 +46,6 @@ export function MobileMenu({ items, contact, openLabel, closeLabel }: Props) {
             <li key={item.href} className="border-b border-line last:border-b-0">
               <a
                 href={item.href}
-                lang={item.lang}
-                hrefLang={item.hrefLang}
-                title={item.title}
                 onClick={() => setOpen(false)}
                 className="flex min-h-13 items-center text-lead font-medium text-ink"
               >
