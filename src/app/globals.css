@@ -69,6 +69,31 @@
   /* Layout */
   --container-page: 1200px;
 
+  /* Fonts (loaded by next/font in layout.tsx). Each Latin stack ends in its
+     Arabic partner, so mixed text picks the right face per glyph. */
+  --font-display: var(--font-bricolage), var(--font-reem), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), var(--font-plex-ar), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-ar-display: var(--font-reem), var(--font-bricolage), ui-sans-serif, sans-serif;
+
+  /* Type scale. clamp() takes Display to 44px and H2 to 32px on phones.
+     (Sizes are named so they don't clash with the "body" colour.) */
+  --text-display: clamp(2.75rem, 1.55rem + 4.4vw, 4.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-h2: clamp(2rem, 1.45rem + 2vw, 3rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h3: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+  --text-h3--line-height: 1.1;
+  --text-h3--letter-spacing: -0.02em;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.6;
+  --text-copy: 1.0625rem;
+  --text-copy--line-height: 1.6;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+
   /* ── Legacy names, kept only until the sections are rebuilt (step 6). ── */
   --color-surface-2: var(--bg-sunk);
   --color-line-strong: var(--line);
@@ -102,8 +127,6 @@
   --shadow-card: none;
   --shadow-glow: none;
 
-  /* Fonts: Inter is loaded by next/font in layout.tsx */
-  --font-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
 }
 
 /* ─── Base ──────────────────────────────────────────────────────────────── */
@@ -124,12 +147,37 @@ body {
   color: var(--text);
 }
 
-/* Arabic: letter-spacing breaks joined script, and tight leading clips its marks. */
-[dir="rtl"] * {
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+/* Mono uppercase label: section eyebrows, product names under stats, captions. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Arabic: letter-spacing breaks joined script, and tight leading clips its marks.
+   :lang(ar) also covers the Arabic half of the bilingual hero on the English page. */
+:lang(ar) * ,
+:lang(ar) {
   letter-spacing: 0 !important;
 }
-[dir="rtl"] :is(h1, h2, h3) {
+:lang(ar) :is(h1, h2, h3),
+:lang(ar):is(h1, h2, h3) {
+  font-family: var(--font-ar-display);
   line-height: 1.3;
+}
+:lang(ar) p,
+:lang(ar):is(p) {
+  line-height: 1.8;
 }
 
 :focus-visible {
