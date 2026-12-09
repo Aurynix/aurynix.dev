@@ -88,12 +88,3 @@ export function PlayIcon({ className }: IconProps) {
     </svg>
   );
 }
-
-export function CalendarIcon({ className }: IconProps) {
-  return (
-    <svg {...base} strokeWidth={2} className={className}>
-      <rect x="3" y="4" width="18" height="18" rx="2" />
-      <path d="M16 2v4M8 2v4M3 10h18" />
-    </svg>
-  );
-}

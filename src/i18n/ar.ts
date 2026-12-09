@@ -143,17 +143,15 @@ export const ar: Dictionary = {
     title: "دروس مجانية من الفريق الذي يبني هذه المنتجات.",
     tags: ["مجانية", "بالعربية", "مشروع حقيقي"],
     seriesName: "رحلة البيانات",
-    seriesTagline: "من محلل بيانات إلى مهندس بيانات",
     description:
       "سلسلة فيديو عربية مجانية مبنية حول مشروع حقيقي واحد على بيانات Olist للتجارة الإلكترونية، من أول جدول بيانات حتى خطوط بيانات تعمل في بيئة الإنتاج.",
     thumbnailAlt: "رحلة البيانات: من محلل بيانات إلى مهندس بيانات. سلسلة مجانية بالعربي مع يزن السدة",
     // "5 من 26 حلقة". After من the count takes the singular حلقة.
     episodeCount: (n: number, planned: number) => `${n} من ${planned} حلقة`,
-    episodesLabel: "الحلقات المتاحة",
-    // Counted noun: حلقات for 3–10, حلقة otherwise (حلقة أخرى / حلقتان أخريان are rare edge cases).
-    moreComing: (left: number) =>
-      left > 0 ? `${left} ${left >= 3 && left <= 10 ? "حلقات أخرى" : "حلقة أخرى"} في الطريق.` : "السلسلة كاملة متاحة الآن.",
-    schedule: "حلقات جديدة كل أحد وخميس الساعة 6 مساءً.",
+    episodesLabel: "أحدث الحلقات",
+    // TODO(ar): new link text; check it reads naturally.
+    allEpisodes: (planned: number) => `كل الحلقات الـ${planned} على YouTube`,
+    schedule: "حلقات جديدة كل أحد وخميس، 6 مساءً",
     watch: "شاهد السلسلة",
     subscribe: "اشترك",
   },

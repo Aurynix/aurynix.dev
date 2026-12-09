@@ -141,15 +141,14 @@ export const en = {
     title: "Free lessons from the people who build it.",
     tags: ["Free", "In Arabic", "Real project"],
     seriesName: "The Data Journey",
-    seriesTagline: "From data analyst to data engineer",
     description:
       "A free Arabic video series built around one real project on the Olist e-commerce dataset, from your first spreadsheet to production data pipelines.",
     thumbnailAlt: "The Data Journey: from data analyst to data engineer. A free Arabic series with Yazan Al-Sedih",
     episodeCount: (n: number, planned: number) => `${n} of ${planned} episodes`,
-    episodesLabel: "Episodes out now",
-    moreComing: (left: number) => (left > 0 ? `${left} more episodes on the way.` : "The full series is out."),
+    episodesLabel: "Latest episodes",
+    allEpisodes: (planned: number) => `All ${planned} episodes on YouTube`,
     // Keep in sync with the channel's upload schedule.
-    schedule: "New episodes every Sunday and Thursday at 6 PM.",
+    schedule: "New episodes every Sunday & Thursday, 6 PM",
     watch: "Watch the series",
     subscribe: "Subscribe",
   },

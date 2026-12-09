@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { dataJourney, episodeUrl, youtube } from "@/data/learn";
 import type { Dictionary, Locale } from "@/i18n";
-import { CalendarIcon, ExternalIcon, PlayIcon, YouTubeIcon } from "./icons";
+import { ExternalIcon, PlayIcon, YouTubeIcon } from "./icons";
 import { buttonClass } from "./ui/Button";
 import { Badge } from "./ui/Badge";
 import { SectionHeader } from "./ui/SectionHeader";
@@ -11,17 +11,18 @@ type Props = { lang: Locale; t: Dictionary };
 export function Learn({ lang, t }: Props) {
   const l = t.learn;
   const { episodes, planned } = dataJourney;
-  const left = Math.max(planned - episodes.length, 0);
+  // Only the newest few are listed; the rest are one click away in the playlist.
+  const latest = episodes.map((ep, i) => ({ ...ep, number: i + 1 })).slice(-3).reverse();
   // The series is in Arabic, so its Arabic name leads on both pages.
 
   return (
     <section id="learn" aria-labelledby="learn-title" className="mt-24 border-y border-line bg-sunk sm:mt-32">
-      <div className="mx-auto max-w-page px-6 pt-20 pb-14 sm:pt-28 sm:pb-16">
+      <div className="mx-auto max-w-page px-6 pt-16 pb-12 sm:pt-20 sm:pb-12">
         <SectionHeader id="learn-title" label={l.eyebrow} title={l.title} />
 
         <article
           aria-labelledby="series-title"
-          className="mt-14 grid items-start gap-10 rounded-card border border-line bg-bg p-6 sm:p-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-14"
+          className="mt-10 grid items-start gap-8 rounded-card border border-line bg-bg p-5 sm:p-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-10"
         >
           <a href={dataJourney.playlist} className="group relative block overflow-hidden rounded-[16px] border border-line lg:self-center">
             <Image
@@ -29,7 +30,7 @@ export function Learn({ lang, t }: Props) {
               alt={l.thumbnailAlt}
               width={1280}
               height={720}
-              sizes="(min-width: 1024px) 620px, 100vw"
+              sizes="(min-width: 1024px) 660px, 100vw"
               className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
             />
             {/* In the cover's empty lower band, between the chart (left) and the text (right).
@@ -52,23 +53,21 @@ export function Learn({ lang, t }: Props) {
                 </Badge>
               ))}
             </div>
-            <h3 id="series-title" className="mt-5 text-h3 text-ink">
+            <h3 id="series-title" className="mt-3.5 text-h3 text-ink">
               {l.seriesName}
             </h3>
-            <p className="mt-2 text-lead font-semibold text-body">{l.seriesTagline}</p>
-            <p className="mt-4 text-copy text-body">{l.description}</p>
+            <p className="mt-2.5 text-[15px] leading-relaxed text-body">{l.description}</p>
 
-            <ol className="mt-7 flex flex-col gap-2" aria-label={l.episodesLabel}>
-              {episodes.map((ep, i) => (
+            <ol className="mt-4 divide-y divide-line border-y border-line" aria-label={l.episodesLabel}>
+              {latest.map((ep) => (
                 <li key={ep.videoId}>
-                  <a
-                    href={episodeUrl(ep.videoId)}
-                    className="flex min-h-12 items-center gap-4 rounded-field border border-line px-4 py-2.5 hover:border-ink"
-                  >
+                  <a href={episodeUrl(ep.videoId)} className="group flex min-h-11 items-center gap-4 py-2.5">
                     <span dir="ltr" className="w-6 flex-none font-mono text-sm text-accent">
-                      {String(i + 1).padStart(2, "0")}
+                      {String(ep.number).padStart(2, "0")}
                     </span>
-                    <span className="min-w-0 flex-1 font-semibold text-ink">{ep.title[lang]}</span>
+                    <span className="min-w-0 flex-1 font-semibold text-ink underline-offset-4 group-hover:underline">
+                      {ep.title[lang]}
+                    </span>
                     <span dir="ltr" className="flex-none font-mono text-sm text-muted">
                       {ep.duration}
                     </span>
@@ -77,14 +76,18 @@ export function Learn({ lang, t }: Props) {
               ))}
             </ol>
 
-            <p className="mt-2 flex items-start gap-3.5 rounded-field border border-dashed border-muted/50 px-4 py-3 text-[15px] text-body">
-              <CalendarIcon className="mt-0.5 size-5 flex-none text-accent" />
-              <span>
-                <span className="font-semibold text-ink">{l.moreComing(left)}</span> {l.schedule}
+            <a
+              href={dataJourney.playlist}
+              className="mt-3 inline-flex min-h-6 items-center gap-1.5 text-[15px] font-semibold text-accent underline-offset-4 hover:underline"
+            >
+              {l.allEpisodes(planned)}
+              <span aria-hidden className="inline-block rtl:-scale-x-100">
+                →
               </span>
-            </p>
+            </a>
+            <p className="mt-1 text-[15px] text-muted">{l.schedule}</p>
 
-            <div className="mt-8 flex flex-wrap gap-2.5">
+            <div className="mt-5 flex flex-wrap gap-2.5">
               <a href={dataJourney.playlist} className={buttonClass("primary", "px-5 text-[15px]")}>
                 <PlayIcon className="size-4" /> {l.watch}
               </a>
