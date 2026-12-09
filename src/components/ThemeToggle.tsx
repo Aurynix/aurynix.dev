@@ -1,83 +1,60 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import { MonitorIcon, MoonIcon, SunIcon } from "./icons";
-import { DARK_QUERY, THEME_KEY as KEY } from "./theme";
+import { usePathname } from "next/navigation";
+import { useEffect, useLayoutEffect } from "react";
+import { MoonIcon, SunIcon } from "./icons";
+import { applyTheme, DARK_QUERY, readSavedTheme, saveTheme, type Theme } from "./theme";
 
-// Theme: "system" follows the device's light/dark setting (the default).
-// "light" or "dark" is the visitor's own choice, saved in localStorage.
+// Two-state light/dark button. Until the first click the device setting decides
+// (and is followed live); after a click the choice is saved in localStorage.
+// The icon is chosen by CSS from <html data-theme>, so the server-rendered
+// button is already right and nothing changes on hydration.
 
-type Mode = "system" | "light" | "dark";
-const ORDER: Mode[] = ["system", "light", "dark"];
+export function ThemeToggle({ label }: { label: string }) {
+  const pathname = usePathname();
 
-function readMode(): Mode {
-  try {
-    const saved = localStorage.getItem(KEY);
-    return saved === "light" || saved === "dark" ? saved : "system";
-  } catch {
-    return "system";
-  }
-}
+  // Switching language in place re-renders <html> without the data-theme that
+  // the <head> script set, so put it back before the browser paints.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (!root.dataset.theme) applyTheme(readSavedTheme() ?? (matchMedia(DARK_QUERY).matches ? "dark" : "light"));
+  }, [pathname]);
 
-function applyMode(mode: Mode) {
-  const dark = mode === "dark" || (mode === "system" && matchMedia(DARK_QUERY).matches);
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
-}
+  useEffect(() => {
+    const media = matchMedia(DARK_QUERY);
+    // Follow the device while the visitor hasn't chosen.
+    const onDeviceChange = () => {
+      if (!readSavedTheme()) applyTheme(media.matches ? "dark" : "light");
+    };
+    // Keep other open tabs in step.
+    const onStorage = () => {
+      const saved = readSavedTheme();
+      applyTheme(saved ?? (media.matches ? "dark" : "light"));
+    };
+    media.addEventListener("change", onDeviceChange);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      media.removeEventListener("change", onDeviceChange);
+      window.removeEventListener("storage", onStorage);
+    };
+  }, []);
 
-const listeners = new Set<() => void>();
-
-function setMode(mode: Mode) {
-  try {
-    if (mode === "system") localStorage.removeItem(KEY);
-    else localStorage.setItem(KEY, mode);
-  } catch {
-    // Storage blocked (private mode): the choice still applies until the page is closed.
-  }
-  applyMode(mode);
-  listeners.forEach((notify) => notify());
-}
-
-function subscribe(notify: () => void) {
-  listeners.add(notify);
-  const media = matchMedia(DARK_QUERY);
-  // Follow the device live while in "system" mode.
-  const onDeviceChange = () => readMode() === "system" && applyMode("system");
-  // Keep other open tabs in step.
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === KEY || e.key === null) {
-      applyMode(readMode());
-      notify();
-    }
+  const toggle = () => {
+    const next: Theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    saveTheme(next);
+    applyTheme(next);
   };
-  media.addEventListener("change", onDeviceChange);
-  window.addEventListener("storage", onStorage);
-  return () => {
-    listeners.delete(notify);
-    media.removeEventListener("change", onDeviceChange);
-    window.removeEventListener("storage", onStorage);
-  };
-}
-
-const icons = { system: MonitorIcon, light: SunIcon, dark: MoonIcon };
-
-type Props = { labels: { label: string } & Record<Mode, string> };
-
-export function ThemeToggle({ labels }: Props) {
-  // The server always renders "system"; the saved choice shows after hydration.
-  const mode = useSyncExternalStore(subscribe, readMode, () => "system" as Mode);
-  const next = ORDER[(ORDER.indexOf(mode) + 1) % ORDER.length];
-  const Icon = icons[mode];
-  const text = `${labels.label}: ${labels[mode]}`;
 
   return (
     <button
       type="button"
-      onClick={() => setMode(next)}
-      aria-label={text}
-      title={text}
-      className="inline-flex size-11 items-center justify-center rounded-lg text-muted hover:text-ink"
+      onClick={toggle}
+      aria-label={label}
+      title={label}
+      className="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-sand hover:text-ink"
     >
-      <Icon className="size-[19px]" />
+      <MoonIcon className="size-[19px] dark:hidden" />
+      <SunIcon className="hidden size-[19px] dark:block" />
     </button>
   );
 }

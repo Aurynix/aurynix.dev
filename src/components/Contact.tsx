@@ -1,29 +1,29 @@
 import { site } from "@/data/site";
 import type { Dictionary } from "@/i18n";
 import { MailIcon } from "./icons";
+import { Button } from "./ui/Button";
 
-export function Contact({ t }: { t: Dictionary }) {
+// Closing call to action: a solid burgundy block (--fill) in both themes, the
+// strongest colour on the page. Text on it uses the on-fill tokens.
+
+type Props = { t: Dictionary };
+
+export function Contact({ t }: Props) {
   return (
-    <section aria-labelledby="contact-title" className="mx-auto max-w-page px-6 pt-20 pb-24">
-      <div className="flex flex-wrap items-center justify-between gap-8 rounded-card bg-accent px-6 py-12 text-accent-ink sm:px-12 sm:py-16">
-        <div className="min-w-0 flex-[1_1_480px]">
-          <h2
-            id="contact-title"
-            className="text-3xl leading-[1.08] font-extrabold tracking-[-0.035em] text-balance sm:text-[44px]"
-          >
-            {t.contact.title}
-          </h2>
-          <p className="mt-3.5 text-lg leading-relaxed">
-            {t.contact.body}
-          </p>
+    <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-page px-6 pt-14 pb-24 sm:pt-16 sm:pb-32">
+      <div className="rounded-panel bg-fill">
+        <div className="flex flex-wrap items-center justify-between gap-10 px-6 py-14 sm:px-14 sm:py-16">
+          <div className="min-w-0 flex-[1_1_480px]">
+            <h2 id="contact-title" className="text-h2 text-balance text-on-fill">
+              {t.contact.title}
+            </h2>
+            <p className="mt-4 max-w-[36rem] text-lead text-on-fill-muted">{t.contact.body}</p>
+          </div>
+          <Button href={`mailto:${site.email}`} variant="inverse" className="min-h-14 px-7">
+            <MailIcon className="size-5" />
+            {site.email}
+          </Button>
         </div>
-        <a
-          href={`mailto:${site.email}`}
-          className="inline-flex min-h-14 items-center gap-2.5 rounded-btn bg-white px-7 text-[17px] font-bold text-[#15122b] hover:bg-white/90"
-        >
-          <MailIcon className="size-5" />
-          {site.email}
-        </a>
       </div>
     </section>
   );

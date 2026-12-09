@@ -1,54 +1,40 @@
 import type { Dictionary } from "@/i18n";
-import { DeploymentIcon, EvaluationIcon, MonitoringIcon, SecurityIcon } from "./icons";
+import { SectionHeader } from "./ui/SectionHeader";
 
-const icons = {
-  evaluation: EvaluationIcon,
-  monitoring: MonitoringIcon,
-  security: SecurityIcon,
-  deployment: DeploymentIcon,
-};
+const PILLARS = ["evaluation", "monitoring", "security", "deployment"] as const;
+
+// 10 stitch blocks: 3 for the model, 7 for everything around it.
+const BLOCKS = Array.from({ length: 10 }, (_, i) => i < 3);
 
 export function HowItsBuilt({ t }: { t: Dictionary }) {
-  const pillars = (Object.keys(icons) as (keyof typeof icons)[]).map((key) => ({
-    ...t.how.pillars[key],
-    Icon: icons[key],
-  }));
-
   return (
-    <section id="how" aria-labelledby="how-title" className="mt-24 bg-inverse-bg text-inverse-ink">
-      <div className="mx-auto max-w-page px-6 py-20 sm:py-24">
-        <div className="flex flex-wrap items-end justify-between gap-12">
-          <div className="min-w-0 flex-[1_1_520px]">
-            <p className="text-sm font-bold tracking-[0.14em] text-inverse-accent">{t.how.eyebrow}</p>
-            <h2
-              id="how-title"
-              className="mt-3 text-4xl leading-[1.08] font-extrabold tracking-[-0.035em] text-balance sm:text-5xl"
-            >
-              {t.how.title}
-            </h2>
+    <section id="how" aria-labelledby="how-title" className="mx-auto max-w-page px-6 pt-24 sm:pt-32">
+      <div className="grid items-end gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <SectionHeader id="how-title" label={t.how.eyebrow} title={t.how.title} />
+        <div aria-hidden>
+          <div className="grid grid-cols-10 gap-1.5">
+            {BLOCKS.map((model, i) => (
+              <span key={i} className={`h-7 rounded-[3px] ${model ? "bg-muted" : "bg-accent"}`} />
+            ))}
           </div>
-          <div className="min-w-0 flex-[1_1_320px]" aria-hidden>
-            <div className="flex justify-between text-sm font-semibold text-inverse-muted">
-              <span>{t.how.model}</span>
-              <span>{t.how.rest}</span>
-            </div>
-            <div className="mt-2.5 flex h-3.5 overflow-hidden rounded-full bg-inverse-track">
-              <span className="w-[30%] bg-inverse-bar-a" />
-              <span className="w-[70%] bg-inverse-bar-b" />
-            </div>
+          <div className="label-mono mt-3 grid grid-cols-10 text-muted">
+            <span className="col-span-3">{t.how.model}</span>
+            <span className="col-span-7 text-end">{t.how.rest}</span>
           </div>
         </div>
-
-        <ul className="mt-14 grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
-          {pillars.map(({ title, body, Icon }) => (
-            <li key={title} className="rounded-tile border border-inverse-line bg-inverse-surface p-7">
-              <Icon className="size-7 text-inverse-accent" />
-              <h3 className="mt-4 text-xl font-bold">{title}</h3>
-              <p className="mt-2.5 text-[15.5px] leading-relaxed text-inverse-muted">{body}</p>
-            </li>
-          ))}
-        </ul>
       </div>
+
+      <ol className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        {PILLARS.map((key, i) => (
+          <li key={key} className="border-t-[3px] border-ink pt-6">
+            <p dir="ltr" className="label-mono text-accent rtl:text-end">
+              {String(i + 1).padStart(2, "0")}
+            </p>
+            <h3 className="mt-3 text-2xl font-bold text-ink">{t.how.pillars[key].title}</h3>
+            <p className="mt-3 text-copy text-body">{t.how.pillars[key].body}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

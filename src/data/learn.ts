@@ -15,8 +15,8 @@ const playlistId = "PLCrS4DddAVoc";
 
 export const dataJourney = {
   playlist: `https://www.youtube.com/playlist?list=${playlistId}`,
-  /** Self-hosted copy of the episode 1 thumbnail (1280×720). */
-  thumbnail: "/learn/data-journey.jpg",
+  /** Series cover (1280×720). */
+  thumbnail: "/learn/data-journey-cover-2.png",
   episodes: [
     {
       videoId: "bB9zBMttS1w",
@@ -33,7 +33,19 @@ export const dataJourney = {
       duration: "2:36",
       title: { en: "Cleaning your data in Excel", ar: "تنظيف البيانات بالـ Excel" },
     },
+    {
+      videoId: "QYxS-SRYQ5o",
+      duration: "2:21",
+      title: { en: "Pivot tables and asking the right questions", ar: "الـ Pivot Tables والأسئلة الصح" },
+    },
+    {
+      videoId: "xcqNgvi1dqY",
+      duration: "2:15",
+      title: { en: "Learn SQL from scratch", ar: "تعلم SQL من الصفر" },
+    },
   ] satisfies Episode[],
+  /** Episodes planned for the whole series. */
+  planned: 27,
 };
 
 export const episodeUrl = (videoId: string) =>

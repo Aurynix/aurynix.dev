@@ -1,160 +1,135 @@
 @import "tailwindcss";
 
+/* dark: utilities follow <html data-theme="dark"> (set before paint), not the media query. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /*
- * ─── Design tokens ────────────────────────────────────────────────────────────
+ * ─── Design tokens (Tatreez) ──────────────────────────────────────────────────
  * Every color, font, radius and layout size on the site comes from here.
+ * Palette: burgundy on cream paper, olive as the second accent.
  * To retheme, change the values in :root (light) and the dark block below.
  * The dark block applies when <html data-theme="dark">. That attribute is set
  * before paint from the visitor's choice or, by default, the device setting
- * (see src/components/ThemeToggle.tsx).
+ * (see src/components/theme.ts).
  * Components only use the Tailwind names mapped in @theme (bg-surface,
  * text-ink, rounded-card, …), never raw hex values.
+ *
+ * Rules: burgundy (accent) is for text, links and small highlights. The one
+ * solid burgundy block is the Contact section (fill). Olive marks section
+ * labels and "live". No shadows, no gradients.
+ *
+ * In dark mode the accent turns soft pink, because burgundy text is unreadable
+ * on near-black. Buttons, the Contact block and the stitch band use --fill,
+ * which stays burgundy in both themes because the text on it is light.
  */
 
-:root {
-  /* Surfaces */
-  --bg: #fbfaff;
-  --surface: #ffffff;
-  --surface-2: #f4f2fe;
-  --border: #ece8fb;
-  --border-strong: #e2ddf7;
-
-  /* Text */
-  --ink: #15122b;
-  --ink-2: #2c2850;
-  --muted: #4a4570;
-  --subtle: #5f5986;
-
-  /* Brand accent (Aurynix violet) */
-  --accent: #5b46e2;
-  --accent-hover: #4b36d9;
-  --accent-ink: #ffffff;
-  --accent-text: #4b36d9;
-  --accent-soft: #ede9fe;
-  --accent-glow: rgb(91 70 226 / 0.28);
-
-  /* Status */
-  --live: #16a34a;
-  --live-soft: #dcfce7;
-  --live-text: #166534;
-  --beta: #b45309;
-  --beta-soft: #fef3c7;
-  --soon: #5f5986;
-  --soon-soft: #f1eff8;
-
-  /* Inverse band ("How it's built") */
-  --inverse-bg: #15122b;
-  --inverse-surface: #1f1a3d;
-  --inverse-border: #2f2958;
-  --inverse-ink: #ffffff;
-  --inverse-muted: #c9c2f2;
-  --inverse-accent: #b4a9ff;
-  --inverse-track: #2a2550;
-  --inverse-bar-a: #6f6798;
-  --inverse-bar-b: #7c68ff;
-
-  /* Screenshot frame */
-  --frame-bar: #f1eff8;
-  --frame-url: #5a5480;
-  --elev-frame: 0 40px 80px rgb(40 25 120 / 0.16), 0 0 0 1px rgb(21 18 43 / 0.07);
-  --elev-card: 0 24px 50px rgb(40 25 120 / 0.12), 0 0 0 1px rgb(21 18 43 / 0.07);
-
-  /* Header */
-  --header-bg: rgb(251 250 255 / 0.88);
+:root,
+[data-theme="light"] {
+  --bg: #f6efe3; /* cream page */
+  --bg-sunk: #fffcf7; /* paper: alternate section bands */
+  --surface: #fffcf7; /* paper: cards, dialogs, mobile menu */
+  --sand: #ede2cf; /* chips, image boxes, empty squares */
+  --text: #2a211c;
+  --text-body: #4a3f37;
+  --text-muted: #5a4e45;
+  --text-faint: #6b5e52;
+  --line: #e3d8c6;
+  --line-strong: #dccfb8;
+  --accent: #8b1c2c;
+  --accent-strong: #5e1019;
+  --on-accent: #fff7ee;
+  --accent-soft: #f4e2df;
+  --olive: #4f6b3a;
+  --live-bg: #e6ebdc;
+  --fill: #8b1c2c;
+  --fill-hover: #5e1019;
+  --on-fill: #fff7ee;
+  --on-fill-muted: #f3d9c9;
 }
 
-:root[data-theme="dark"] {
+[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #0d0b1a;
-  --surface: #15122b;
-  --surface-2: #1f1a3d;
-  --border: #2a2550;
-  --border-strong: #363062;
-
-  --ink: #f4f2ff;
-  --ink-2: #dcd7f5;
-  --muted: #b6afd9;
-  --subtle: #a39cca;
-
-  --accent: #6a58ec;
-  --accent-hover: #7c68ff;
-  --accent-ink: #ffffff;
-  --accent-text: #b4a9ff;
-  --accent-soft: #2a2357;
-  --accent-glow: rgb(106 88 236 / 0.35);
-
-  --live: #22c55e;
-  --live-soft: #0f2e1d;
-  --live-text: #86efac;
-  --beta: #fbbf24;
-  --beta-soft: #3a2a0a;
-  --soon: #a39cca;
-  --soon-soft: #1f1a3d;
-
-  --inverse-bg: #08061a;
-  --inverse-surface: #15122b;
-  --inverse-border: #2a2550;
-
-  --frame-bar: #1f1a3d;
-  --frame-url: #c9c2f2;
-  --elev-frame: 0 40px 80px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.08);
-  --elev-card: 0 24px 50px rgb(0 0 0 / 0.4), 0 0 0 1px rgb(255 255 255 / 0.08);
-
-  --header-bg: rgb(13 11 26 / 0.85);
+  --bg: #17120f;
+  --bg-sunk: #201915;
+  --surface: #201915;
+  --sand: #2b231e;
+  --text: #f2e8da;
+  --text-body: #ddd0bf;
+  --text-muted: #c4b6a6;
+  --text-faint: #a99a8a;
+  --line: #3a2f28;
+  --line-strong: #4b3e35;
+  --accent: #ee8f99;
+  --accent-strong: #f7b8be;
+  --on-accent: #17120f;
+  --accent-soft: #3b2024;
+  --olive: #a3c18a;
+  --live-bg: #263020;
+  --fill: #8b1c2c;
+  --fill-hover: #a42536;
+  --on-fill: #fff7ee;
+  --on-fill-muted: #f3d9c9;
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-sunk: var(--bg-sunk);
   --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-line: var(--border);
-  --color-line-strong: var(--border-strong);
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-muted: var(--muted);
-  --color-subtle: var(--subtle);
+  --color-sand: var(--sand);
+  --color-ink: var(--text);
+  --color-body: var(--text-body);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-ink: var(--accent-ink);
-  --color-accent-text: var(--accent-text);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
   --color-accent-soft: var(--accent-soft);
-  --color-live: var(--live);
-  --color-live-soft: var(--live-soft);
-  --color-live-text: var(--live-text);
-  --color-beta: var(--beta);
-  --color-beta-soft: var(--beta-soft);
-  --color-soon: var(--soon);
-  --color-soon-soft: var(--soon-soft);
-  --color-inverse-bg: var(--inverse-bg);
-  --color-inverse-surface: var(--inverse-surface);
-  --color-inverse-line: var(--inverse-border);
-  --color-inverse-ink: var(--inverse-ink);
-  --color-inverse-muted: var(--inverse-muted);
-  --color-inverse-accent: var(--inverse-accent);
-  --color-inverse-track: var(--inverse-track);
-  --color-inverse-bar-a: var(--inverse-bar-a);
-  --color-inverse-bar-b: var(--inverse-bar-b);
-  --color-frame-bar: var(--frame-bar);
-  --color-frame-url: var(--frame-url);
-  --color-header: var(--header-bg);
+  --color-olive: var(--olive);
+  --color-live: var(--olive);
+  --color-live-bg: var(--live-bg);
+  --color-fill: var(--fill);
+  --color-fill-hover: var(--fill-hover);
+  --color-on-fill: var(--on-fill);
+  --color-on-fill-muted: var(--on-fill-muted);
 
-  /* Fonts: Inter is loaded by next/font in layout.tsx */
-  --font-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
-
-  /* Radii */
-  --radius-btn: 14px;
-  --radius-tile: 20px;
-  --radius-card: 28px;
-  --radius-frame: 18px;
-
-  /* Shadows */
-  --shadow-frame: var(--elev-frame);
-  --shadow-card: var(--elev-card);
-  --shadow-glow: 0 10px 24px var(--accent-glow);
+  /* Radii: fields, cards, the CTA block. Buttons are pills (rounded-full). */
+  --radius-field: 10px;
+  --radius-card: 20px;
+  --radius-panel: 24px;
 
   /* Layout */
   --container-page: 1200px;
+
+  /* Fonts (loaded by next/font in layout.tsx). Each Latin stack ends in its
+     Arabic partner, so mixed text picks the right face per glyph. */
+  --font-display: var(--font-bricolage), var(--font-reem), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), var(--font-plex-ar), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-ar-display: var(--font-reem), var(--font-bricolage), ui-sans-serif, sans-serif;
+
+  /* Type scale. clamp() takes Display to 44px and H2 to 32px on phones.
+     (Sizes are named so they don't clash with the "body" colour.) */
+  --text-display: clamp(2.75rem, 1.55rem + 4.4vw, 4.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-display-ar: clamp(2.5rem, 1.6rem + 3.2vw, 4.25rem);
+  --text-display-ar--line-height: 1.3;
+  --text-h2: clamp(2rem, 1.45rem + 2vw, 3rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h3: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+  --text-h3--line-height: 1.1;
+  --text-h3--letter-spacing: -0.02em;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.6;
+  --text-copy: 1.0625rem;
+  --text-copy--line-height: 1.6;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+
 }
 
 /* ─── Base ──────────────────────────────────────────────────────────────── */
@@ -172,15 +147,71 @@ html {
 
 body {
   background: var(--bg);
-  color: var(--ink);
+  color: var(--text);
 }
 
-/* Arabic: letter-spacing breaks joined script, and tight leading clips its marks. */
-[dir="rtl"] * {
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+/* Mono uppercase label: section eyebrows, product names under stats, captions. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Arabic: letter-spacing breaks joined script, and tight leading clips its marks.
+   Applies to the whole Arabic page and to any Arabic text placed on the English page. */
+:lang(ar) * ,
+:lang(ar) {
   letter-spacing: 0 !important;
 }
-[dir="rtl"] :is(h1, h2, h3) {
+:lang(ar) :is(h1, h2, h3),
+:lang(ar):is(h1, h2, h3) {
+  font-family: var(--font-ar-display);
   line-height: 1.3;
+}
+:lang(ar) p,
+:lang(ar):is(p) {
+  line-height: 1.8;
+}
+/* Mono labels in Arabic: JetBrains Mono has no Arabic, and its wide space left
+   big gaps between the fallback's Arabic words. Use the Arabic body font, a
+   little larger; Latin letters and digits come from Instrument Sans. */
+:lang(ar) .label-mono,
+:lang(ar).label-mono {
+  font-family: var(--font-plex-ar), var(--font-instrument), ui-sans-serif, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* Hero monogram: each stitch pops in, staggered by StitchMark (inline delays). */
+@keyframes stitch-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.stitch-in path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: stitch-in 260ms cubic-bezier(0.2, 0.7, 0.3, 1.25) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stitch-in path {
+    animation: none;
+  }
 }
 
 :focus-visible {

@@ -1,10 +1,15 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/brand/aurynix-lockup-dark.svg">
+  <img src="public/brand/aurynix-lockup-light.svg" alt="Aurynix" height="72">
+</picture>
+
 # aurynix.dev
 
 The Aurynix company website: a single static landing page, in English and Arabic, that explains what Aurynix is, which products it has, and how to open them.
 
 Built with **Next.js 16** (App Router, fully static), **Tailwind CSS 4** and **TypeScript**. Deployed on **Vercel** from `main`.
 
-There is no database, auth or contact form. The only server code is the email auto-reply webhook, and the only client-side JavaScript of our own is the theme button.
+There is no database, auth or contact form. The only server code is the email auto-reply webhook, and the only client-side JavaScript of our own is the theme button and the moving services strip.
 
 ## Run it locally
 
@@ -42,18 +47,20 @@ They are read at build time, so restart `npm run dev` or redeploy after changing
 
 ```
 src/
-  proxy.ts               picks the language per request and serves it at the same URL
+  proxy.ts               serves English at /, sends Arabic visitors to /ar, remembers the choice
   app/
     globals.css          design tokens (colors, fonts, radii, shadows): retheme here
     [lang]/
       layout.tsx         <html lang dir>, fonts, metadata (title, canonical, hreflang, Open Graph)
       page.tsx           the page: puts the sections in order
-      opengraph-image.png, twitter-image.png   1200×630 social card
+      opengraph-image.tsx, twitter-image.tsx   1200×630 social card per language, drawn at build time
     api/inbound/route.ts Resend webhook: auto-reply to mail sent to hello@aurynix.dev
     sitemap.ts           /sitemap.xml
     robots.ts            /robots.txt
-    icon.png, apple-icon.png, favicon.ico
-  components/            Header, Hero, Metrics, Products, ProductCard, HowItsBuilt, Learn, Contact, Footer,
+    icon.svg, apple-icon.png, favicon.ico, manifest.ts
+  assets/fonts/          static TTFs used only by the social card
+  assets/og/             headline-ar.png: the Arabic card's headline (regenerate with the script below)
+  components/            Header, Hero, ServicesMarquee, Metrics, Products, ProductCard, HowItsBuilt, Learn, Contact, Footer,
                          ThemeToggle (+ theme.ts, the no-flash <head> script)
   i18n/
     config.ts            supported languages
@@ -63,9 +70,11 @@ src/
     products.ts          the product list (typed), with each product's text per language
     learn.ts             the YouTube series in the Learn section (playlist, episodes)
 public/
-  brand/logo.png
+  brand/                 Logo 2.0 (stitched letters): lockups (en, ar), small-size lockups for header/footer, wordmark, display, monogram, app icon
   products/*.webp        product screenshots
-  learn/                 series thumbnail
+  learn/                 series cover
+scripts/
+  og-arabic-headline.mjs re-renders assets/og/headline-ar.png after hero text changes in ar.ts
 ```
 
 ## Add or change a product
@@ -118,14 +127,15 @@ The episode count badge updates itself. The upload schedule text is `learn.sched
 
 ## Languages
 
-The site is in English and Arabic (right-to-left) at a single URL, `https://aurynix.dev/`, with no language in the path.
+The site is in English and Arabic (right-to-left), each at its own URL: English at `https://aurynix.dev/`, Arabic at `https://aurynix.dev/ar`.
 
-- Each language is prerendered as its own static page (`src/app/[lang]`). `src/proxy.ts` picks one per request and rewrites to it, so the address bar never changes: the saved choice first, then the browser's language (Arabic if it prefers Arabic), otherwise English.
-- The globe button in the header links to `/?lang=ar` (or `en`). The proxy saves that in a `lang` cookie and redirects back to `/`.
-- Old `/en` and `/ar` links still work: they save that language and redirect to `/`.
+- Each language is prerendered as its own static page (`src/app/[lang]`, built as `/en` and `/ar`). `src/proxy.ts` serves the English build at `/`.
+- A visitor who opens `/` with a saved Arabic choice, or whose browser prefers Arabic, is sent to `/ar` (temporary redirect, so `/` stays the English page for search engines). Opening `/ar` saves Arabic in a `lang` cookie.
+- The globe button switches language in place, without reloading the page: it saves the choice in the `lang` cookie and navigates to `/` or `/ar` inside the app, adding the section being read as `#id` so the other language opens at the same place. Without JavaScript it is a plain link to `/ar` or `/?lang=en` (which saves English, then goes to `/`). Because the cookie is saved before the request, the proxy's redirect for `/` already sees the new choice.
+- `/en` links redirect to `/`.
+- Each page has its own canonical URL and `hreflang` links to the other (`x-default` is `/`); `sitemap.xml` lists both.
 - All page copy is in `src/i18n/en.ts` and `src/i18n/ar.ts`. Product text is in `src/data/products.ts`.
 - To add a language: add it to `locales` in `src/i18n/config.ts`, create its dictionary next to `en.ts`, and add its `copy` to each product.
-- SEO trade-off: with one URL, search engines index the English version (crawlers don't send an Arabic language preference).
 
 ## Theme
 
@@ -172,7 +182,7 @@ The fonts are Inter, with Cairo for Arabic text, loaded by `next/font` in `src/a
 
 Vercel builds and deploys automatically:
 
-- Every push to `main` deploys to production at https://aurynix.dev (the language is chosen per visitor at the same URL).
+- Every push to `main` deploys to production at https://aurynix.dev (English at `/`, Arabic at `/ar`).
 - Every other branch or pull request gets its own preview URL.
 
 No environment variables are needed (the optional ones above override the demo links). DNS for `aurynix.dev` is managed in Vercel DNS. Only the apex domain and `www` belong to this project; the other subdomains (`pulse`, `pulse-api`, `nexus`, `apex`, `yazansedih`) point to their own services and are not touched by this repo.

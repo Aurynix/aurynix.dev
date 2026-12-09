@@ -1,109 +1,108 @@
 import Image from "next/image";
 import { dataJourney, episodeUrl, youtube } from "@/data/learn";
 import type { Dictionary, Locale } from "@/i18n";
-import { CalendarIcon, ExternalIcon, PlayIcon, YouTubeIcon } from "./icons";
+import { ExternalIcon, PlayIcon, YouTubeIcon } from "./icons";
+import { buttonClass } from "./ui/Button";
+import { Badge } from "./ui/Badge";
+import { SectionHeader } from "./ui/SectionHeader";
 
 type Props = { lang: Locale; t: Dictionary };
 
-const secondaryLink =
-  "inline-flex min-h-11 items-center gap-1.5 rounded-btn border border-line-strong px-4 text-[15px] font-semibold text-ink hover:border-accent";
-
 export function Learn({ lang, t }: Props) {
   const l = t.learn;
-  const { episodes } = dataJourney;
+  const { episodes, planned } = dataJourney;
+  // The series is watched in order, so the first few are listed as the place to start;
+  // the rest are one click away in the playlist.
+  const first = episodes.slice(0, 3).map((ep, i) => ({ ...ep, number: i + 1 }));
+  // The series is in Arabic, so its Arabic name leads on both pages.
 
   return (
-    <section id="learn" aria-labelledby="learn-title" className="mx-auto max-w-page px-6 pt-24">
-      <p className="text-sm font-bold tracking-[0.14em] text-accent-text">{l.eyebrow}</p>
-      <h2
-        id="learn-title"
-        className="mt-3 max-w-[760px] text-4xl leading-[1.08] font-extrabold tracking-[-0.035em] text-balance sm:text-5xl"
-      >
-        {l.title}
-      </h2>
+    <section id="learn" aria-labelledby="learn-title" className="mt-24 border-y border-line bg-sunk sm:mt-32">
+      <div className="mx-auto max-w-page px-6 pt-16 pb-12 sm:pt-20 sm:pb-12">
+        <SectionHeader id="learn-title" label={l.eyebrow} title={l.title} />
 
-      <article
-        aria-labelledby="series-title"
-        className="mt-14 flex flex-wrap items-start gap-10 rounded-card border border-line bg-surface p-6 sm:p-10 lg:gap-12"
-      >
-        <a
-          href={dataJourney.playlist}
-          className="group relative block min-w-0 flex-[1_1_420px] overflow-hidden rounded-frame shadow-frame"
+        <article
+          aria-labelledby="series-title"
+          className="mt-10 grid items-start gap-x-10 gap-y-6 rounded-card border border-line bg-bg p-5 sm:p-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]"
         >
-          <Image
-            src={dataJourney.thumbnail}
-            alt={l.thumbnailAlt}
-            width={1280}
-            height={720}
-            sizes="(min-width: 1024px) 560px, 100vw"
-            className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          />
-          {/* Physical left: the thumbnail is not mirrored, and its title sits on the right. */}
-          <span className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/20" />
-          <span className="absolute bottom-4 left-4 grid size-14 place-items-center rounded-full bg-accent text-accent-ink shadow-glow transition-transform group-hover:scale-110">
-            <PlayIcon className="size-6 translate-x-0.5" />
-          </span>
-          <span className="absolute end-3 bottom-3 rounded-lg bg-black/75 px-2.5 py-1 text-[13px] font-semibold text-white">
-            {l.episodeCount(episodes.length)}
-          </span>
-          <span className="sr-only">{l.watch}</span>
-        </a>
-
-        <div className="min-w-0 flex-[1_1_380px]">
-          <div className="flex flex-wrap gap-2">
-            {l.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full bg-accent-soft px-3 py-1 text-[13px] font-semibold text-accent-text"
-              >
-                {tag}
-              </span>
-            ))}
+          {/* Title and tags share one row across the card, above the cover and the text. */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 lg:col-span-2">
+            <h3 id="series-title" className="text-h3 text-ink">
+              {l.seriesName}
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {l.tags.map((tag) => (
+                <Badge key={tag} tone="hot">
+                  {tag}
+                </Badge>
+              ))}
+            </div>
           </div>
-          <h3 id="series-title" className="mt-3.5 text-4xl font-extrabold tracking-[-0.03em]">
-            {l.seriesName}
-          </h3>
-          <p className="mt-1.5 text-lg font-semibold text-ink-2">{l.seriesTagline}</p>
-          <p className="mt-3.5 text-lg leading-relaxed text-muted">{l.description}</p>
 
-          <ol className="mt-6 flex flex-col gap-2" aria-label={l.episodesLabel}>
-            {episodes.map((ep, i) => (
-              <li key={ep.videoId}>
-                <a
-                  href={episodeUrl(ep.videoId)}
-                  className="flex min-h-12 items-center gap-3.5 rounded-btn border border-line px-4 py-2.5 hover:border-accent"
-                >
-                  <span className="w-6 flex-none text-sm font-bold text-subtle tabular-nums">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="min-w-0 flex-1 font-semibold text-ink">{ep.title[lang]}</span>
-                  <span className="flex-none text-sm text-subtle tabular-nums">{ep.duration}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
+          <a href={dataJourney.playlist} className="group relative block overflow-hidden rounded-[16px] border border-line lg:self-center">
+            <Image
+              src={dataJourney.thumbnail}
+              alt={l.thumbnailAlt}
+              width={1280}
+              height={720}
+              sizes="(min-width: 1024px) 660px, 100vw"
+              className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
+            />
+            {/* In the cover's empty lower band, between the chart (left) and the text (right).
+                Physical positions: the cover is not mirrored on the Arabic page. */}
+            <span className="absolute bottom-2 left-[47%] grid size-9 -translate-x-1/2 place-items-center rounded-full bg-fill text-on-fill transition-transform group-hover:scale-110 motion-reduce:transition-none sm:bottom-4 sm:size-14">
+              <PlayIcon className="size-4 translate-x-0.5 sm:size-6" />
+            </span>
+            {/* Hidden on phones, where it would cover the cover's text; the list below shows the episodes. */}
+            <span className="label-mono absolute right-3 bottom-3 rounded-full bg-ink px-3 py-1.5 text-bg max-sm:hidden">
+              {l.episodeCount(episodes.length, planned)}
+            </span>
+            <span className="sr-only">{l.watch}</span>
+          </a>
 
-          <p className="mt-2 flex items-start gap-3.5 rounded-btn border border-dashed border-line-strong px-4 py-3 text-[15px] text-muted">
-              <CalendarIcon className="mt-0.5 size-5 flex-none text-accent-text" />
-              <span>
-                <span className="font-semibold text-ink">{l.moreComing}</span> {l.schedule}
-              </span>
-            </p>
+          <div className="min-w-0">
+            <p className="text-[15px] leading-relaxed text-body">{l.description}</p>
 
-          <div className="mt-7 flex flex-wrap gap-2.5">
+            <ol className="mt-4 divide-y divide-line border-y border-line" aria-label={l.episodesLabel}>
+              {first.map((ep) => (
+                <li key={ep.videoId}>
+                  <a href={episodeUrl(ep.videoId)} className="group flex min-h-11 items-center gap-4 py-2.5">
+                    <span dir="ltr" className="w-6 flex-none font-mono text-sm text-accent">
+                      {String(ep.number).padStart(2, "0")}
+                    </span>
+                    <span className="min-w-0 flex-1 font-semibold text-ink underline-offset-4 group-hover:underline">
+                      {ep.title[lang]}
+                    </span>
+                    <span dir="ltr" className="flex-none font-mono text-sm text-muted">
+                      {ep.duration}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+
             <a
               href={dataJourney.playlist}
-              className="inline-flex min-h-11 items-center gap-2 rounded-btn bg-accent px-4 text-[15px] font-semibold text-accent-ink hover:bg-accent-hover"
+              className="mt-3 inline-flex min-h-6 items-center gap-1.5 text-[15px] font-semibold text-accent underline-offset-4 hover:underline"
             >
-              <PlayIcon className="size-4" /> {l.watch}
+              {l.allEpisodes(planned)}
+              <span aria-hidden className="inline-block rtl:-scale-x-100">
+                →
+              </span>
             </a>
-            <a href={youtube.subscribe} className={secondaryLink}>
-              <YouTubeIcon className="size-[18px] text-[#ff0033]" /> {l.subscribe}{" "}
-              <ExternalIcon className="size-4" />
-            </a>
+            <p className="mt-1 text-[15px] text-muted">{l.schedule}</p>
+
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              <a href={dataJourney.playlist} className={buttonClass("primary", "px-5 text-[15px]")}>
+                <PlayIcon className="size-4" /> {l.watch}
+              </a>
+              <a href={youtube.subscribe} className={buttonClass("secondary", "px-5 text-[15px]")}>
+                <YouTubeIcon className="size-[18px]" /> {l.subscribe} <ExternalIcon className="size-4" />
+              </a>
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
+      </div>
     </section>
   );
 }

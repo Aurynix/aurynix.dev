@@ -1,9 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { defaultLocale, isLocale, LOCALE_COOKIE, type Locale } from "@/i18n/config";
+import { defaultLocale, isLocale, LOCALE_COOKIE, localePath, type Locale } from "@/i18n/config";
 
-// The site has one public URL per page (aurynix.dev/), with no language in it.
-// Each language is built as its own static page (/en, /ar); this proxy picks
-// one per request and rewrites to it, so the address bar never changes.
+// URLs: English at "/", Arabic at "/ar". Both are static pages (built as /en and
+// /ar); this proxy maps "/" to the English build, remembers the visitor's
+// choice in a cookie, and sends returning or Arabic-preferring visitors of "/"
+// to "/ar".
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
 const remember = (response: NextResponse, locale: Locale) => {
@@ -32,26 +33,50 @@ function pickLocale(request: NextRequest): Locale {
 
 export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone();
+  const [, first, second] = url.pathname.split("/");
 
-  // Language button: /?lang=ar saves the choice, then back to the clean URL.
-  const requested = url.searchParams.get("lang") ?? undefined;
+  // Language button on the Arabic page: /?lang=en saves the choice, then goes to
+  // that language's page. (The browser keeps any #section through the redirect.)
   if (url.searchParams.has("lang")) {
+    const requested = url.searchParams.get("lang") ?? undefined;
     url.searchParams.delete("lang");
+    if (isLocale(requested)) url.pathname = localePath(requested);
     const response = NextResponse.redirect(url, 303);
     return isLocale(requested) ? remember(response, requested) : response;
   }
 
-  // Old or typed /en, /ar links: save that language and drop it from the URL.
-  const first = url.pathname.split("/")[1];
-  if (isLocale(first)) {
-    url.pathname = url.pathname.slice(first.length + 1) || "/";
-    return remember(NextResponse.redirect(url, 308), first);
+  // Link-preview images are per language and live at /en/… and /ar/…: serve them
+  // as they are. Crawlers don't keep cookies, so a redirect would lose the language.
+  if (isLocale(first) && (second === "opengraph-image" || second === "twitter-image")) {
+    return NextResponse.next();
   }
 
-  // Everything else: serve the visitor's language without changing the URL.
-  url.pathname = `/${pickLocale(request)}${url.pathname === "/" ? "" : url.pathname}`;
+  // /en is the English build's internal path; its public address is "/".
+  if (first === defaultLocale) {
+    url.pathname = url.pathname.slice(first.length + 1) || "/";
+    return remember(NextResponse.redirect(url, 308), defaultLocale);
+  }
+
+  // /ar (and any other non-default language): serve it and remember the choice.
+  if (isLocale(first)) {
+    return remember(NextResponse.next(), first);
+  }
+
+  // "/": a saved or preferred other language goes to its own page. Temporary
+  // redirect, so "/" itself stays the English page for search engines.
+  // The language button saves its choice in the cookie before it asks for "/",
+  // so this sees the new language too.
+  const locale = pickLocale(request);
+  if (locale !== defaultLocale) {
+    url.pathname = localePath(locale) + (url.pathname === "/" ? "" : url.pathname);
+    const response = NextResponse.redirect(url, 307);
+    response.headers.set("Vary", "Accept-Language, Cookie");
+    return response;
+  }
+
+  url.pathname = `/${defaultLocale}${url.pathname === "/" ? "" : url.pathname}`;
   const response = NextResponse.rewrite(url);
-  // The same URL returns different HTML per language; caches must keep them apart.
+  // "/" redirects some visitors and not others; caches must keep them apart.
   response.headers.set("Vary", "Accept-Language, Cookie");
   return response;
 }

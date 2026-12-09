@@ -1,25 +1,37 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Cairo, Inter } from "next/font/google";
+import { Bricolage_Grotesque, IBM_Plex_Sans_Arabic, Instrument_Sans, JetBrains_Mono, Reem_Kufi } from "next/font/google";
 import { site } from "@/data/site";
-import { getDictionary, isLocale, localeMeta, locales } from "@/i18n";
+import { getDictionary, isLocale, localeMeta, localePath, locales } from "@/i18n";
 import { themeScript } from "@/components/theme";
 import "../globals.css";
 
 // Self-hosted at build time by next/font: no request to Google from visitors.
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+// Each one is a CSS variable; globals.css maps them to font-display, font-sans,
+// font-mono and font-ar-display. Fallback metrics are adjusted by next/font,
+// so text does not shift when a font arrives.
+
+// Display, H1–H3 (variable font: 700 and 800 are both in the file).
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], display: "swap" });
+
+// Body, buttons, forms.
+const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"], display: "swap" });
+
+// Labels, numbers, small caps.
+const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], display: "swap" });
+
+// Arabic headings. Latin fonts above have no Arabic glyphs, so Arabic text falls through to these.
+const reem = Reem_Kufi({ variable: "--font-reem", subsets: ["arabic"], weight: ["500", "700"], display: "swap" });
+
+// Arabic body.
+const plexArabic = IBM_Plex_Sans_Arabic({
+  variable: "--font-plex-ar",
+  subsets: ["arabic"],
+  weight: ["400", "600"],
   display: "swap",
 });
 
-// Arabic text. Inter has no Arabic glyphs, so the browser falls back to Cairo for them.
-// Preloaded so Arabic text doesn't reflow when the font arrives.
-const cairo = Cairo({
-  variable: "--font-arabic",
-  subsets: ["arabic"],
-  display: "swap",
-});
+const fontVariables = [bricolage, instrument, jetbrains, reem, plexArabic].map((f) => f.variable).join(" ");
 
 // Only /en and /ar exist; any other first segment is a 404.
 export const dynamicParams = false;
@@ -38,11 +50,17 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     title: t.title,
     description: t.description,
     applicationName: site.name,
-    // One public URL for every language (see src/proxy.ts).
-    alternates: { canonical: "/" },
+    // English at "/", Arabic at "/ar"; each page names itself and the other.
+    alternates: {
+      canonical: localePath(lang),
+      languages: {
+        ...Object.fromEntries(locales.map((l) => [l, localePath(l)])),
+        "x-default": "/",
+      },
+    },
     openGraph: {
       type: "website",
-      url: "/",
+      url: localePath(lang),
       siteName: site.name,
       title: t.title,
       description: t.description,
@@ -60,8 +78,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfaff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d0b1a" },
+    { media: "(prefers-color-scheme: light)", color: "#F6EFE3" },
+    { media: "(prefers-color-scheme: dark)", color: "#17120F" },
   ],
 };
 
@@ -74,7 +92,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     <html
       lang={lang}
       dir={localeMeta[lang].dir}
-      className={`${inter.variable} ${cairo.variable} antialiased`}
+      className={`${fontVariables} antialiased`}
       suppressHydrationWarning
     >
       <head>
