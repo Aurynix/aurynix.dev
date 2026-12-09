@@ -22,8 +22,22 @@ export function Learn({ lang, t }: Props) {
 
         <article
           aria-labelledby="series-title"
-          className="mt-10 grid items-start gap-8 rounded-card border border-line bg-bg p-5 sm:p-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-10"
+          className="mt-10 grid items-start gap-x-10 gap-y-6 rounded-card border border-line bg-bg p-5 sm:p-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]"
         >
+          {/* Title and tags share one row across the card, above the cover and the text. */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 lg:col-span-2">
+            <h3 id="series-title" className="text-h3 text-ink">
+              {l.seriesName}
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {l.tags.map((tag) => (
+                <Badge key={tag} tone="hot">
+                  {tag}
+                </Badge>
+              ))}
+            </div>
+          </div>
+
           <a href={dataJourney.playlist} className="group relative block overflow-hidden rounded-[16px] border border-line lg:self-center">
             <Image
               src={dataJourney.thumbnail}
@@ -46,17 +60,7 @@ export function Learn({ lang, t }: Props) {
           </a>
 
           <div className="min-w-0">
-            <div className="flex flex-wrap gap-2">
-              {l.tags.map((tag) => (
-                <Badge key={tag} tone="hot">
-                  {tag}
-                </Badge>
-              ))}
-            </div>
-            <h3 id="series-title" className="mt-3.5 text-h3 text-ink">
-              {l.seriesName}
-            </h3>
-            <p className="mt-2.5 text-[15px] leading-relaxed text-body">{l.description}</p>
+            <p className="text-[15px] leading-relaxed text-body">{l.description}</p>
 
             <ol className="mt-4 divide-y divide-line border-y border-line" aria-label={l.episodesLabel}>
               {latest.map((ep) => (
