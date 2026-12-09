@@ -22,10 +22,7 @@ export const en = {
   },
 
   theme: {
-    label: "Theme",
-    system: "Auto (device)",
-    light: "Light",
-    dark: "Dark",
+    label: "Switch light or dark theme",
   },
 
   hero: {

@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { site } from "@/data/site";
 import { locales, type Dictionary, type Locale } from "@/i18n";
 import { GitHubIcon, GlobeIcon } from "./icons";
 import { ThemeToggle } from "./ThemeToggle";
+import { Lockup } from "./ui/Lockup";
 
 const navLink =
   "inline-flex min-h-11 items-center rounded-lg px-3 text-[15px] font-medium text-muted hover:text-ink";
@@ -20,10 +20,9 @@ export function Header({ lang, t }: Props) {
       >
         <a
           href="#top"
-          className="inline-flex min-h-11 items-center gap-2.5 text-xl font-extrabold tracking-tight text-ink"
+          className="inline-flex min-h-11 items-center"
         >
-          <Image src="/brand/aurynix-mark.svg" alt="" width={34} height={34} priority />
-          {site.name}
+          <Lockup variant={lang === "ar" ? "ar" : "bilingual"} height={34} priority />
         </a>
         <div className="flex flex-wrap items-center gap-1">
           <a href="#products" className={navLink}>
@@ -49,7 +48,7 @@ export function Header({ lang, t }: Props) {
           >
             <GlobeIcon className="size-[19px]" />
           </a>
-          <ThemeToggle labels={t.theme} />
+          <ThemeToggle label={t.theme.label} />
           <a
             href={`mailto:${site.email}`}
             className="ms-2 inline-flex min-h-11 items-center rounded-btn bg-ink px-5 text-[15px] font-semibold text-bg hover:opacity-90 max-lg:hidden"

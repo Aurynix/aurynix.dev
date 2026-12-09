@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* dark: utilities follow <html data-theme="dark"> (set before paint), not the media query. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /*
  * ─── Design tokens (Tatreez) ──────────────────────────────────────────────────
  * Every color, font, radius and layout size on the site comes from here.

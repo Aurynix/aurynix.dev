@@ -23,10 +23,7 @@ export const ar: Dictionary = {
   },
 
   theme: {
-    label: "المظهر",
-    system: "تلقائي (حسب الجهاز)",
-    light: "فاتح",
-    dark: "داكن",
+    label: "التبديل بين الوضع الفاتح والداكن",
   },
 
   hero: {
