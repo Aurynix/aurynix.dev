@@ -7,7 +7,7 @@ export const ar: Dictionary = {
   meta: {
     title: "Aurynix — نبني بعناية. ونُطلق فعلًا.",
     description:
-      "تبني Aurynix البرمجيات: أنظمة الخلفية وتطبيقات الويب المتكاملة والذكاء الاصطناعي وتعلّم الآلة والبيانات والرؤية الحاسوبية والمحتوى التقني. ومنتجاتها Pulse وNexus وApex تعمل فعليًا في بيئة الإنتاج.",
+      "تبني Aurynix البرمجيات: الأنظمة الخلفية وتطبيقات الويب المتكاملة والذكاء الاصطناعي وتعلّم الآلة والبيانات والرؤية الحاسوبية والمحتوى التقني. ومنتجاتها Pulse وNexus وApex تعمل فعليًا في بيئة الإنتاج.",
   },
 
   skipLink: "انتقل إلى المحتوى",
@@ -29,35 +29,31 @@ export const ar: Dictionary = {
   },
 
   hero: {
-    // TODO(ar): new badge wording, as given; check it reads naturally.
-    // Arabic-Indic digits (٣) as written. Counted noun: منتجات for 3–10, منتج otherwise.
-    allLive: (n: number) =>
-      `${n.toLocaleString("ar-EG")} ${n >= 3 && n <= 10 ? "منتجات" : "منتج"} شغّالة · متاحين لمشاريع جديدة`,
-    someLive: (n: number) => `${n.toLocaleString("ar-EG")} قيد التشغيل · متاحين لمشاريع جديدة`,
-    // TODO(ar): new general headline (matches "Built carefully. Shipped for real."); check the tone.
+    // Counted noun: منتجات for 3–10, منتج otherwise. Western digits, as on the rest of the page.
+    allLive: (n: number) => `${n} ${n >= 3 && n <= 10 ? "منتجات" : "منتج"} تعمل الآن · متاحون لمشاريع جديدة`,
+    someLive: (n: number) =>
+      `${n} ${n >= 3 && n <= 10 ? "منتجات" : "منتج"} قيد التشغيل · متاحون لمشاريع جديدة`,
     headline: "نبني بعناية.",
     headlineAccent: "ونُطلق فعلًا.",
-    // TODO(ar): new general description; check it reads naturally.
     description:
-      "تبني Aurynix البرمجيات: أنظمة الخلفية وتطبيقات الويب المتكاملة، والذكاء الاصطناعي وتعلّم الآلة، والبيانات، والرؤية الحاسوبية، والمحتوى التقني. وكل ما نبنيه يصل إلى الإنتاج مع الاختبارات والمراقبة والنشر الحقيقي.",
+      "تبني Aurynix البرمجيات: الأنظمة الخلفية وتطبيقات الويب المتكاملة، والذكاء الاصطناعي وتعلّم الآلة، والبيانات، والرؤية الحاسوبية، والمحتوى التقني. وكل ما تبنيه يصل إلى بيئة الإنتاج، ومعه اختبارات ومراقبة ونشر فعلي.",
     cta: "استكشف المنتجات",
     github: "عرض على GitHub",
   },
 
   metricsLabel: "النتائج",
 
-  // TODO(ar): check the service names read naturally.
   services: {
     label: "ما نبنيه",
     items: [
-      "أنظمة الخلفية و APIs",
+      "الأنظمة الخلفية وواجهات API",
       "تطبيقات ويب متكاملة",
       "مساعدون ووكلاء ذكاء اصطناعي",
-      "محادثة مع مستنداتك",
+      "تحدّث مع مستنداتك",
       "نماذج تعلّم الآلة",
-      "تقييم العملاء والتنبؤ",
+      "تقييم العملاء المحتملين والتنبؤ",
       "خطوط معالجة البيانات",
-      "لوحات تحكم وتقارير",
+      "لوحات بيانات وتقارير",
       "الرؤية الحاسوبية",
       "بوتات تيليجرام والويب",
       "أتمتة وتكاملات",
@@ -85,12 +81,11 @@ export const ar: Dictionary = {
     status: { live: "مباشر", beta: "تجريبي", soon: "قريبًا" },
   },
 
-  // TODO(ar): review the text inside the product illustrations.
   visuals: {
     pulse: {
       label: (scores: number[]) =>
         `لوحة العملاء: 64 عميلًا، خمسة منهم مميّزون للبدء بهم، بدرجات ${scores.join("، ")}.`,
-      title: "كل عميل خطوة محسوبة",
+      title: "كل عميل محتمل نقلة",
       legend: "ابدأ بهؤلاء",
     },
     nexus: {
@@ -109,7 +104,7 @@ export const ar: Dictionary = {
       title: "اتصل بأعلى 20% من العملاء · المشترون الذين وصلتهم",
       random: "ترتيب عشوائي",
       ranked: "بترتيب Apex",
-      result: "مشترون أكثر بـ2.2× بنفس الجهد.",
+      result: "مشترون أكثر بـ2.2× بالجهد نفسه.",
     },
   },
 
@@ -149,17 +144,15 @@ export const ar: Dictionary = {
     // "5 من 26 حلقة". After من the count takes the singular حلقة.
     episodeCount: (n: number, planned: number) => `${n} من ${planned} حلقة`,
     episodesLabel: "ابدأ من هنا: أولى الحلقات",
-    // TODO(ar): new link text; check it reads naturally.
-    allEpisodes: (planned: number) => `كل الحلقات الـ${planned} على YouTube`,
+    allEpisodes: (planned: number) => `جميع الحلقات على YouTube (${planned} حلقة)`,
     schedule: "حلقات جديدة كل أحد وخميس، 6 مساءً",
     watch: "شاهد السلسلة",
     subscribe: "اشترك",
   },
 
   contact: {
-    // TODO(ar): new general wording; check it reads naturally.
-    title: "لديك مشروع تريد بناءه؟",
-    body: "نظام خلفي، أو تطبيق ويب، أو ميزة ذكاء اصطناعي، أو مشروع بيانات: أخبرنا بما تحتاجه، وسنعود إليك.",
+    title: "هل لديك مشروع تريد بناءه؟",
+    body: "نظام خلفي، أو تطبيق ويب، أو ميزة ذكاء اصطناعي، أو مشروع بيانات: أخبرنا بما تحتاجه، وسنردّ عليك قريبًا.",
   },
 
   footer: {
