@@ -17,7 +17,7 @@ export function LeadBoard({ label, title, legend }: Props) {
       <div ref={ref} role="img" aria-label={label} dir="ltr" className="grid grid-cols-8 gap-1">
         {Array.from({ length: SIZE * SIZE }, (_, i) => {
           const hot = hotAt.get(i);
-          const sand = (Math.floor(i / SIZE) + i) % 2 === 0 ? "bg-line" : "bg-sunk";
+          const sand = (Math.floor(i / SIZE) + i) % 2 === 0 ? "bg-line" : "bg-sand";
           return (
             <div key={i} className={`relative aspect-square rounded-[3px] ${sand}`}>
               {hot && (

@@ -41,7 +41,7 @@ export function ThemeToggle({ label }: { label: string }) {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-sunk hover:text-ink"
+      className="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-sand hover:text-ink"
     >
       <MoonIcon className="size-[19px] dark:hidden" />
       <SunIcon className="hidden size-[19px] dark:block" />

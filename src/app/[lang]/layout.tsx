@@ -72,8 +72,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FBF8F1" },
-    { media: "(prefers-color-scheme: dark)", color: "#14100E" },
+    { media: "(prefers-color-scheme: light)", color: "#F6EFE3" },
+    { media: "(prefers-color-scheme: dark)", color: "#17120F" },
   ],
 };
 

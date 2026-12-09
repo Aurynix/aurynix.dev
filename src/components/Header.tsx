@@ -7,7 +7,7 @@ import { buttonClass } from "./ui/Button";
 import { Lockup } from "./ui/Lockup";
 
 const navLink =
-  "inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-[15px] font-medium text-body hover:bg-sunk hover:text-ink";
+  "inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-[15px] font-medium text-body hover:bg-sand hover:text-ink";
 
 type Props = { lang: Locale; t: Dictionary };
 

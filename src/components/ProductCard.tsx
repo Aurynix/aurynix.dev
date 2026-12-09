@@ -96,7 +96,7 @@ export function ProductCard({ product, index, t }: Props) {
         {note && <p className="mt-2 text-sm text-muted">{note}</p>}
       </div>
 
-      <div className="min-w-0 rounded-[16px] bg-sunk/60 p-6 sm:p-10">
+      <div className="min-w-0 rounded-[16px] bg-sand/50 p-6 sm:p-10">
         {visual ?? (
           // eslint-disable-next-line @next/next/no-img-element -- fallback for products without an illustration
           <img src={image.src} width={image.width} height={image.height} alt={imageAlt} className="h-auto w-full rounded-field" />

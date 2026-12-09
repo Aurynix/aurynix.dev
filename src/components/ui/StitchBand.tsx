@@ -1,7 +1,8 @@
 import { useId } from "react";
 import { STITCH, stitchTile } from "./stitch";
 
-// 16px band of cross stitches (red "X", ink stitch, repeat). Decorative.
+// 16px band of cross stitches (burgundy "X", ink stitch, repeat). Decorative.
+// The "X" uses --fill, so it stays burgundy in dark mode too.
 export function StitchBand({ className = "" }: { className?: string }) {
   const id = useId();
   return (
@@ -15,7 +16,7 @@ export function StitchBand({ className = "" }: { className?: string }) {
               y={sq.y}
               width={STITCH.size}
               height={STITCH.size}
-              className={sq.tone === "accent" ? "fill-accent" : "fill-ink"}
+              className={sq.tone === "accent" ? "fill-fill" : "fill-ink"}
             />
           ))}
         </pattern>

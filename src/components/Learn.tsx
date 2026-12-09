@@ -22,7 +22,7 @@ export function Learn({ lang, t }: Props) {
 
         <article
           aria-labelledby="series-title"
-          className="mt-14 grid items-start gap-10 rounded-card border border-line bg-surface p-6 sm:p-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14"
+          className="mt-14 grid items-start gap-10 rounded-card border border-line bg-bg p-6 sm:p-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14"
         >
           <a href={dataJourney.playlist} className="group relative block overflow-hidden rounded-[16px]">
             <Image

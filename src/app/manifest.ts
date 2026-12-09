@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "AI products for sales and business teams, built in Palestine.",
     start_url: "/",
     display: "browser",
-    background_color: "#FBF8F1",
-    theme_color: "#8C1C24",
+    background_color: "#F6EFE3",
+    theme_color: "#8B1C2C",
     icons: [
       { src: "/brand/favicon.ico", sizes: "32x32", type: "image/x-icon" },
       { src: "/brand/aurynix-app-icon.svg", sizes: "any", type: "image/svg+xml" },

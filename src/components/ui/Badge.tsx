@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 
-// live: olive, only for "live"/"success" · hot: red accent · neutral: everything else.
+// live: olive, for "live"/"success" · hot: red accent · neutral: everything else.
 const tones = {
   live: "bg-live-bg text-live",
   hot: "bg-accent-soft text-accent",
-  neutral: "bg-sunk text-muted",
+  neutral: "bg-sand text-muted",
 } as const;
 
 export type BadgeTone = keyof typeof tones;

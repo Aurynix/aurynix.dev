@@ -30,7 +30,7 @@ export function MobileMenu({ items, contact, openLabel, closeLabel }: Props) {
         aria-controls={panelId}
         aria-label={label}
         title={label}
-        className="inline-flex size-11 items-center justify-center rounded-full text-ink hover:bg-sunk"
+        className="inline-flex size-11 items-center justify-center rounded-full text-ink hover:bg-sand"
       >
         <svg viewBox="0 0 24 24" aria-hidden className="size-[22px]" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="square">
           {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -39,7 +39,7 @@ export function MobileMenu({ items, contact, openLabel, closeLabel }: Props) {
       <div
         id={panelId}
         hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-line bg-bg px-6 pt-2 pb-6"
+        className="absolute inset-x-0 top-full border-b border-line bg-surface px-6 pt-2 pb-6"
       >
         <ul className="flex flex-col">
           {items.map((item) => (

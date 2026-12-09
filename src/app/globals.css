@@ -6,6 +6,7 @@
 /*
  * ─── Design tokens (Tatreez) ──────────────────────────────────────────────────
  * Every color, font, radius and layout size on the site comes from here.
+ * Palette: burgundy on cream paper, olive as the second accent.
  * To retheme, change the values in :root (light) and the dark block below.
  * The dark block applies when <html data-theme="dark">. That attribute is set
  * before paint from the visitor's choice or, by default, the device setting
@@ -13,56 +14,86 @@
  * Components only use the Tailwind names mapped in @theme (bg-surface,
  * text-ink, rounded-card, …), never raw hex values.
  *
- * Rules: red (accent) is an accent only, never the background of a whole
- * section. Olive (live) only means "live" or "success". No shadows, no gradients.
+ * Rules: burgundy (accent) is for text, links and small highlights. The one
+ * solid burgundy block is the Contact section (fill). Olive marks section
+ * labels and "live". No shadows, no gradients.
+ *
+ * In dark mode the accent turns soft pink, because burgundy text is unreadable
+ * on near-black. Buttons, the Contact block and the stitch band use --fill,
+ * which stays burgundy in both themes because the text on it is light.
  */
 
 :root,
 [data-theme="light"] {
-  --bg: #fbf8f1;
-  --bg-sunk: #f3ecdf;
-  --surface: #fffdf8;
-  --text: #18120f;
-  --text-body: #3b322c;
-  --text-muted: #62564c;
-  --line: #e4dccb;
-  --accent: #8c1c24;
-  --on-accent: #fbf8f1;
-  --accent-soft: #f4e3e0;
-  --live: #3d5a36;
-  --live-bg: #e6ede2;
+  --bg: #f6efe3; /* cream page */
+  --bg-sunk: #fffcf7; /* paper: alternate section bands */
+  --surface: #fffcf7; /* paper: cards, dialogs, mobile menu */
+  --sand: #ede2cf; /* chips, image boxes, empty squares */
+  --text: #2a211c;
+  --text-body: #4a3f37;
+  --text-muted: #5a4e45;
+  --text-faint: #6b5e52;
+  --line: #e3d8c6;
+  --line-strong: #dccfb8;
+  --accent: #8b1c2c;
+  --accent-strong: #5e1019;
+  --on-accent: #fff7ee;
+  --accent-soft: #f4e2df;
+  --olive: #4f6b3a;
+  --live-bg: #e6ebdc;
+  --fill: #8b1c2c;
+  --fill-hover: #5e1019;
+  --on-fill: #fff7ee;
+  --on-fill-muted: #f3d9c9;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #14100e;
-  --bg-sunk: #1d1714;
-  --surface: #241d19;
-  --text: #f4eee4;
-  --text-body: #d8cec2;
-  --text-muted: #b0a497;
-  --line: #3a302a;
-  --accent: #e0646a;
-  --on-accent: #14100e;
-  --accent-soft: #3a1d1f;
-  --live: #93bc8a;
-  --live-bg: #22301f;
+  --bg: #17120f;
+  --bg-sunk: #201915;
+  --surface: #201915;
+  --sand: #2b231e;
+  --text: #f2e8da;
+  --text-body: #ddd0bf;
+  --text-muted: #c4b6a6;
+  --text-faint: #a99a8a;
+  --line: #3a2f28;
+  --line-strong: #4b3e35;
+  --accent: #ee8f99;
+  --accent-strong: #f7b8be;
+  --on-accent: #17120f;
+  --accent-soft: #3b2024;
+  --olive: #a3c18a;
+  --live-bg: #263020;
+  --fill: #8b1c2c;
+  --fill-hover: #a42536;
+  --on-fill: #fff7ee;
+  --on-fill-muted: #f3d9c9;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-sunk: var(--bg-sunk);
   --color-surface: var(--surface);
+  --color-sand: var(--sand);
   --color-ink: var(--text);
   --color-body: var(--text-body);
   --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
   --color-on-accent: var(--on-accent);
   --color-accent-soft: var(--accent-soft);
-  --color-live: var(--live);
+  --color-olive: var(--olive);
+  --color-live: var(--olive);
   --color-live-bg: var(--live-bg);
+  --color-fill: var(--fill);
+  --color-fill-hover: var(--fill-hover);
+  --color-on-fill: var(--on-fill);
+  --color-on-fill-muted: var(--on-fill-muted);
 
   /* Radii: fields, cards, the CTA block. Buttons are pills (rounded-full). */
   --radius-field: 10px;

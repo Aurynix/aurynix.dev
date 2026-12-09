@@ -27,7 +27,7 @@ export function LiftBars({ t }: { t: Dictionary["visuals"]["apex"] }) {
                 {value}%
               </span>
             </div>
-            <div className="mt-2 h-4 rounded-[3px] bg-sunk">
+            <div className="mt-2 h-4 rounded-[3px] bg-sand">
               {/* With reduced motion the bar is drawn at full length straight away. */}
               <div
                 style={{ "--w": `${value}%` } as CSSProperties}

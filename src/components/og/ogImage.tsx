@@ -10,7 +10,7 @@ import { STITCH, stitchTile } from "@/components/ui/stitch";
 export const ogSize = { width: 1200, height: 630 };
 export const ogAlt = "Aurynix: Built carefully. Shipped for real.";
 
-const colors = { bg: "#FBF8F1", ink: "#18120F", muted: "#62564C", accent: "#8C1C24" };
+const colors = { bg: "#F6EFE3", ink: "#2A211C", olive: "#4F6B3A", accent: "#8B1C2C" };
 const BAND_SCALE = 2; // 32px band, 10px stitches
 
 export async function renderOgImage() {
@@ -64,7 +64,7 @@ export async function renderOgImage() {
             <span>Built carefully.</span>
             <span>Shipped for real.</span>
           </div>
-          <div style={{ marginTop: 32, fontFamily: "JetBrains", fontSize: 24, letterSpacing: "0.08em", color: colors.muted }}>
+          <div style={{ marginTop: 32, fontFamily: "JetBrains", fontSize: 24, letterSpacing: "0.08em", color: colors.olive }}>
             AURYNIX.DEV
           </div>
         </div>
