@@ -29,7 +29,11 @@ export const ar: Dictionary = {
   },
 
   hero: {
-    allLive: (n: number) => `${n} منتجات، جميعها تعمل فعليًا في بيئة الإنتاج`,
+    // Counted noun: منتجان for 2, منتجات for 3–10, منتجًا for 11 and up.
+    allLive: (n: number) =>
+      n === 2
+        ? "منتجان، كلاهما يعمل فعليًا في بيئة الإنتاج"
+        : `${n} ${n <= 10 ? "منتجات" : "منتجًا"}، جميعها تعمل فعليًا في بيئة الإنتاج`,
     someLive: (n: number) => `${n} قيد التشغيل الفعلي`,
     // TODO(ar): new general headline (matches "Built carefully. Shipped for real."); check the tone.
     headline: "نبني بعناية.",
@@ -45,7 +49,7 @@ export const ar: Dictionary = {
 
   // TODO(ar): check the service names read naturally.
   services: {
-    label: "شو منبني",
+    label: "ما نبنيه",
     items: [
       "أنظمة الخلفية و APIs",
       "تطبيقات ويب متكاملة",
@@ -75,7 +79,7 @@ export const ar: Dictionary = {
     apiDocs: "توثيق API",
     watchDemo: "شاهد العرض",
     github: "GitHub",
-    screenshot: "شوف لقطة من التطبيق", // TODO(ar)
+    screenshot: "عرض لقطة من التطبيق",
     close: "إغلاق",
     linkFor: (name: string) => ` الخاص بـ ${name}`,
     repoFor: (name: string) => ` مستودع ${name}`,
@@ -87,16 +91,16 @@ export const ar: Dictionary = {
     pulse: {
       label: (scores: number[]) =>
         `لوحة العملاء: 64 عميلًا، خمسة منهم مميّزون للبدء بهم، بدرجات ${scores.join("، ")}.`,
-      title: "كل عميل نقلة",
+      title: "كل عميل خطوة محسوبة",
       legend: "ابدأ بهؤلاء",
     },
     nexus: {
       label: "محادثة كمثال: Nexus يطلب الموافقة قبل إضافة اجتماع إلى التقويم.",
-      request: "ضيف اجتماع “Aurynix Team Sync” بكرة الساعة 6 المسا وادعِ الفريق.",
+      request: "أضف اجتماع «Aurynix\u00A0Team\u00A0Sync» غدًا الساعة 6 مساءً وادعُ الفريق.", // no-break spaces keep the name on one line
       waiting: "بانتظار موافقتك",
       question: "إضافة إلى تقويمك؟",
       event: "Aurynix Team Sync",
-      when: "بكرة · 6:00 مساءً",
+      when: "غدًا · 6:00 مساءً",
       guests: "المدعوون: الفريق",
       approve: "موافقة",
       cancel: "إلغاء",
@@ -138,7 +142,7 @@ export const ar: Dictionary = {
   learn: {
     eyebrow: "تعلّم",
     title: "دروس مجانية من الفريق الذي يبني هذه المنتجات.",
-    tags: ["مجانية", "بالعربي", "مشروع حقيقي"],
+    tags: ["مجانية", "بالعربية", "مشروع حقيقي"],
     seriesName: "رحلة البيانات",
     seriesTagline: "من محلل بيانات إلى مهندس بيانات",
     description:

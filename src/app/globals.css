@@ -182,6 +182,15 @@ h3 {
 :lang(ar):is(p) {
   line-height: 1.8;
 }
+/* Mono labels in Arabic: JetBrains Mono has no Arabic, and its wide space left
+   big gaps between the fallback's Arabic words. Use the Arabic body font, a
+   little larger; Latin letters and digits come from Instrument Sans. */
+:lang(ar) .label-mono,
+:lang(ar).label-mono {
+  font-family: var(--font-plex-ar), var(--font-instrument), ui-sans-serif, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
 
 :focus-visible {
   outline: 3px solid var(--accent);

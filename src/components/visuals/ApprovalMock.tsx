@@ -15,7 +15,7 @@ export function ApprovalMock({ t }: { t: Dictionary["visuals"]["nexus"] }) {
           {t.waiting}
         </p>
         <p className="mt-3 font-display text-xl font-bold text-ink">{t.question}</p>
-        <div className="mt-3 flex flex-col gap-1 rounded-field bg-sand px-4 py-3 font-mono text-[13px] leading-relaxed text-body">
+        <div className="mt-3 flex flex-col gap-1 rounded-field bg-sand px-4 py-3 font-mono text-[13px] leading-relaxed text-body [:lang(ar)_&]:font-sans">
           <span className="font-medium text-ink">{t.event}</span>
           <span>{t.when}</span>
           <span>{t.guests}</span>
@@ -29,7 +29,7 @@ export function ApprovalMock({ t }: { t: Dictionary["visuals"]["nexus"] }) {
           </span>
         </div>
       </div>
-      <p className="font-mono text-[12px] text-muted">{t.source}</p>
+      <p className="font-mono text-[12px] text-muted [:lang(ar)_&]:font-sans">{t.source}</p>
     </figure>
   );
 }

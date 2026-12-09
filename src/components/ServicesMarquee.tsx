@@ -85,7 +85,7 @@ export function ServicesMarquee({ label, items }: Props) {
     >
       {items.map((item) => (
         <li key={item} className="flex items-center gap-x-6 sm:gap-x-8">
-          <span className="font-display text-[15px] font-semibold sm:text-base whitespace-nowrap text-ink">
+          <span className="font-display text-[15px] font-semibold whitespace-nowrap text-ink sm:text-base [:lang(ar)_&]:font-sans">
             {item}
           </span>
           <span aria-hidden className="size-1.5 shrink-0 bg-fill" />
