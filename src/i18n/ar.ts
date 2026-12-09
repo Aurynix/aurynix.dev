@@ -154,8 +154,9 @@ export const ar: Dictionary = {
   },
 
   contact: {
-    title: "لديك سير عمل يجب أن يتولاه الذكاء الاصطناعي؟",
-    body: "أخبرنا بما يستهلك وقت فريقك، وسنعود إليك.",
+    // TODO(ar): new general wording; check it reads naturally.
+    title: "لديك مشروع تريد بناءه؟",
+    body: "نظام خلفي، أو تطبيق ويب، أو ميزة ذكاء اصطناعي، أو مشروع بيانات: أخبرنا بما تحتاجه، وسنعود إليك.",
   },
 
   footer: {

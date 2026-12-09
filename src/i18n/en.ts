@@ -157,8 +157,8 @@ export const en = {
   },
 
   contact: {
-    title: "Have a workflow AI should be handling?",
-    body: "Tell us what your team spends its time on, and we'll get back to you.",
+    title: "Have something you want built?",
+    body: "A backend, a web app, an AI feature or a data project: tell us what you need, and we'll get back to you.",
   },
 
   footer: {
