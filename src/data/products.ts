@@ -109,7 +109,7 @@ export const products: Product[] = [
           "Email and calendar actions wait for your approval",
           "Memory you can see and edit, with your entries taking priority",
         ],
-        imageAlt: "Aurynix Nexus chat answering questions about today's date and the weather in Nablus",
+        imageAlt: "Aurynix Nexus chat waiting for approval before adding a team meeting to the calendar",
       },
       ar: {
         tagline: "مساعد أعمال بالذكاء الاصطناعي",
@@ -120,7 +120,7 @@ export const products: Product[] = [
           "إجراءات البريد والتقويم تنتظر موافقتك",
           "ذاكرة يمكنك رؤيتها وتعديلها، ومدخلاتك لها الأولوية",
         ],
-        imageAlt: "محادثة في Aurynix Nexus تجيب عن تاريخ اليوم وحالة الطقس في نابلس",
+        imageAlt: "محادثة في Aurynix Nexus تنتظر الموافقة قبل إضافة اجتماع الفريق إلى التقويم",
       },
     },
   },
