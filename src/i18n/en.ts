@@ -79,7 +79,7 @@ export const en = {
     apiDocs: "API docs",
     watchDemo: "Watch demo",
     github: "GitHub",
-    screenshot: "See a screenshot",
+    screenshot: "See the real app",
     close: "Close",
     /** Screen-reader text appended to each link so it makes sense on its own. */
     linkFor: (name: string) => ` for ${name}`,

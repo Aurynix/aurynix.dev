@@ -77,7 +77,7 @@ export const ar: Dictionary = {
     apiDocs: "توثيق API",
     watchDemo: "شاهد العرض",
     github: "GitHub",
-    screenshot: "عرض لقطة من التطبيق",
+    screenshot: "شوف التطبيق الحقيقي",
     close: "إغلاق",
     linkFor: (name: string) => ` الخاص بـ ${name}`,
     repoFor: (name: string) => ` مستودع ${name}`,
