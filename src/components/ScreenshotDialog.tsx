@@ -9,7 +9,8 @@ import { ImageIcon } from "./icons";
 // The backdrop colour is the dark --bg written out: ::backdrop does not reliably see CSS variables.
 
 type Props = {
-  src: string;
+  light: string;
+  dark: string;
   width: number;
   height: number;
   alt: string;
@@ -18,7 +19,7 @@ type Props = {
   productName: string;
 };
 
-export function ScreenshotDialog({ src, width, height, alt, label, closeLabel, productName }: Props) {
+export function ScreenshotDialog({ light, dark, width, height, alt, label, closeLabel, productName }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
 
   return (
@@ -36,7 +37,7 @@ export function ScreenshotDialog({ src, width, height, alt, label, closeLabel, p
         ref={ref}
         aria-label={`${productName}: ${alt}`}
         onClick={(e) => e.target === ref.current && ref.current.close()}
-        className="m-auto w-[min(1200px,calc(100vw-2rem))] max-w-none overflow-visible bg-transparent p-0 backdrop:bg-[rgb(20_16_14/0.8)]"
+        className="m-auto w-[min(1200px,calc(100vw-2rem),calc((100dvh-8rem)*1.6))] max-w-none overflow-visible bg-transparent p-0 backdrop:bg-[rgb(20_16_14/0.8)]"
       >
         <div className="flex justify-end pb-2">
           <button
@@ -51,15 +52,22 @@ export function ScreenshotDialog({ src, width, height, alt, label, closeLabel, p
             </svg>
           </button>
         </div>
-        <Image
-          src={src}
-          width={width}
-          height={height}
-          alt={alt}
-          sizes="(min-width: 1232px) 1200px, 100vw"
-          loading="lazy"
-          className="h-auto w-full rounded-card border border-line"
-        />
+        {/* Both are lazy, so only the one for the current theme is downloaded. */}
+        {[
+          { src: light, show: "dark:hidden" },
+          { src: dark, show: "hidden dark:block" },
+        ].map(({ src, show }) => (
+          <Image
+            key={src}
+            src={src}
+            width={width}
+            height={height}
+            alt={alt}
+            sizes="(min-width: 1232px) 1200px, 100vw"
+            loading="lazy"
+            className={`h-auto w-full rounded-card border border-line ${show}`}
+          />
+        ))}
       </dialog>
     </>
   );

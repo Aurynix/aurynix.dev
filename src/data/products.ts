@@ -1,5 +1,5 @@
 // Every product on the site comes from this list.
-// To add a product: drop a screenshot in /public/products/ and add one object below,
+// To add a product: drop its light and dark screenshots in /public/products/ and add one object below,
 // with its text in every language (`copy.en`, `copy.ar`). No component changes are needed.
 // Cards are sorted by `order`.
 // Live demo URLs can be overridden at build time with env vars (see .env.example).
@@ -27,7 +27,8 @@ export type Product = {
   /** Brand name; the same in every language. */
   name: string;
   status: ProductStatus;
-  image: { src: string; width: number; height: number };
+  /** The screenshot in its light and dark frame; the site theme picks one. */
+  image: { light: string; dark: string; width: number; height: number };
   links: {
     /** "Live App" link. Also shown in the screenshot's address bar. */
     app?: string;
@@ -50,7 +51,7 @@ export const products: Product[] = [
     slug: "pulse",
     name: "Aurynix Pulse",
     status: "live",
-    image: { src: "/products/pulse.webp", width: 1600, height: 818 },
+    image: { light: "/products/pulse-light.webp", dark: "/products/pulse-dark.webp", width: 1600, height: 1000 },
     links: {
       app: process.env.PULSE_APP_URL || "https://pulse.aurynix.dev",
       docs: "https://pulse-api.aurynix.dev/docs",
@@ -68,7 +69,7 @@ export const products: Product[] = [
           "Reads Arabic and English, and quotes the lead for every signal",
           "Follow-up reminders and a daily summary, so no lead is forgotten",
         ],
-        imageAlt: "Aurynix Pulse leads table, ranked by score with Hot, Warm and Cold tiers",
+        imageAlt: "Aurynix Pulse lead page: the buying signals highlighted in the lead's message, next to a score of 98",
         note: "The sign-in page has a demo login with sample leads.",
       },
       ar: {
@@ -80,7 +81,7 @@ export const products: Product[] = [
           "يقرأ العربية والإنجليزية، ويقتبس كلام العميل لكل إشارة",
           "تذكيرات بالمتابعة وملخص يومي، حتى لا يُنسى أي عميل",
         ],
-        imageAlt: "جدول العملاء المحتملين في Aurynix Pulse مرتّبًا حسب الدرجة بفئات ساخن ودافئ وبارد",
+        imageAlt: "صفحة عميل محتمل في Aurynix Pulse: إشارات الشراء مظلّلة في رسالته، وبجانبها درجة 98",
         note: "صفحة تسجيل الدخول فيها حساب تجريبي مع عملاء نموذجيين.",
       },
     },
@@ -89,7 +90,7 @@ export const products: Product[] = [
     slug: "nexus",
     name: "Aurynix Nexus",
     status: "live",
-    image: { src: "/products/nexus.webp", width: 1321, height: 817 },
+    image: { light: "/products/nexus-light.webp", dark: "/products/nexus-dark.webp", width: 1600, height: 1000 },
     links: {
       // Previous address, still live: https://aurynix-nexus-web.vercel.app
       app: process.env.NEXUS_APP_URL || "https://nexus.aurynix.dev",
@@ -108,7 +109,7 @@ export const products: Product[] = [
           "Email and calendar actions wait for your approval",
           "Memory you can see and edit, with your entries taking priority",
         ],
-        imageAlt: "Aurynix Nexus chat waiting for approval before adding a meeting to the calendar",
+        imageAlt: "Aurynix Nexus chat answering questions about today's date and the weather in Nablus",
       },
       ar: {
         tagline: "مساعد أعمال بالذكاء الاصطناعي",
@@ -119,7 +120,7 @@ export const products: Product[] = [
           "إجراءات البريد والتقويم تنتظر موافقتك",
           "ذاكرة يمكنك رؤيتها وتعديلها، ومدخلاتك لها الأولوية",
         ],
-        imageAlt: "محادثة في Aurynix Nexus تنتظر الموافقة قبل إضافة اجتماع إلى التقويم",
+        imageAlt: "محادثة في Aurynix Nexus تجيب عن تاريخ اليوم وحالة الطقس في نابلس",
       },
     },
   },
@@ -127,7 +128,7 @@ export const products: Product[] = [
     slug: "apex",
     name: "Aurynix Apex",
     status: "live",
-    image: { src: "/products/apex.webp", width: 1600, height: 829 },
+    image: { light: "/products/apex-light.webp", dark: "/products/apex-dark.webp", width: 1600, height: 1000 },
     links: {
       app: process.env.APEX_APP_URL || "https://apex.aurynix.dev",
       docs: "https://apex-api.aurynix.dev/docs",

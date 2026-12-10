@@ -103,7 +103,7 @@ export function ProductCard({ product, index, t }: Props) {
       <div className="min-w-0 rounded-[16px] bg-sand/50 p-6 sm:p-10">
         {visual ?? (
           // eslint-disable-next-line @next/next/no-img-element -- fallback for products without an illustration
-          <img src={image.src} width={image.width} height={image.height} alt={imageAlt} className="h-auto w-full rounded-field" />
+          <img src={image.light} width={image.width} height={image.height} alt={imageAlt} className="h-auto w-full rounded-field" />
         )}
       </div>
     </CardArticle>
