@@ -15,7 +15,6 @@ import { LiftBars } from "./visuals/LiftBars";
 type Props = { product: LocalizedProduct; index: number; t: Dictionary };
 
 const smallSecondary = buttonClass("secondary", "px-5 text-[15px]");
-// Same look as the "See a screenshot" button in ScreenshotDialog.
 const textLink =
   "inline-flex min-h-11 items-center gap-2 rounded-full text-[15px] font-semibold text-accent underline-offset-4 hover:underline";
 
@@ -74,8 +73,8 @@ export function ProductCard({ product, index, t }: Props) {
             </a>
           )}
         </div>
-        {/* Secondary links as small text links, so the buttons above stay on one line. */}
-        <div className="mt-3 flex flex-wrap items-center gap-x-5">
+        {/* The text links stay together: beside the screenshot button if they fit, else below it. */}
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
           <ScreenshotDialog
             {...image}
             alt={imageAlt}
@@ -83,17 +82,21 @@ export function ProductCard({ product, index, t }: Props) {
             closeLabel={p.close}
             productName={name}
           />
-          {links.docs && (
-            <a href={links.docs} className={textLink}>
-              {p.apiDocs} <ExternalIcon className="size-4" />
-              <span className="sr-only">{p.linkFor(name)}</span>
-            </a>
-          )}
-          {links.github && (
-            <a href={links.github} className={textLink}>
-              <GitHubIcon className="size-4" /> {p.github}
-              <span className="sr-only">{p.repoFor(name)}</span>
-            </a>
+          {(links.docs || links.github) && (
+            <div className="flex flex-wrap items-center gap-x-5">
+              {links.docs && (
+                <a href={links.docs} className={textLink}>
+                  {p.apiDocs} <ExternalIcon className="size-4" />
+                  <span className="sr-only">{p.linkFor(name)}</span>
+                </a>
+              )}
+              {links.github && (
+                <a href={links.github} className={textLink}>
+                  <GitHubIcon className="size-4" /> {p.github}
+                  <span className="sr-only">{p.repoFor(name)}</span>
+                </a>
+              )}
+            </div>
           )}
         </div>
 

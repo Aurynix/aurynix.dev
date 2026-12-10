@@ -2,9 +2,8 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { ImageIcon } from "./icons";
 
-// "See a screenshot": opens the product's real screenshot in a modal <dialog>
+// "See the real app": a thumbnail button that opens the product's real screenshot in a modal <dialog>
 // (Escape, the close button or a click outside closes it; focus returns to the link).
 // The backdrop colour is the dark --bg written out: ::backdrop does not reliably see CSS variables.
 
@@ -21,15 +20,31 @@ type Props = {
 
 export function ScreenshotDialog({ light, dark, width, height, alt, label, closeLabel, productName }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
+  const shots = [
+    { src: light, show: "dark:hidden" },
+    { src: dark, show: "hidden dark:block" },
+  ];
 
   return (
     <>
       <button
         type="button"
         onClick={() => ref.current?.showModal()}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full text-[15px] font-semibold text-accent underline-offset-4 hover:underline"
+        className="group inline-flex items-center gap-3 rounded-[8px] text-start text-[15px] font-semibold text-accent underline-offset-4 hover:underline"
       >
-        <ImageIcon className="size-4" />
+        {/* Decorative: the label and product name already say what this opens. */}
+        {shots.map(({ src, show }) => (
+          <Image
+            key={src}
+            src={src}
+            width={120}
+            height={75}
+            alt=""
+            sizes="120px"
+            loading="lazy"
+            className={`h-[75px] w-[120px] shrink-0 rounded-[8px] border border-line transition-colors group-hover:border-accent ${show}`}
+          />
+        ))}
         {label}
         <span className="sr-only">: {productName}</span>
       </button>
@@ -53,10 +68,7 @@ export function ScreenshotDialog({ light, dark, width, height, alt, label, close
           </button>
         </div>
         {/* Both are lazy, so only the one for the current theme is downloaded. */}
-        {[
-          { src: light, show: "dark:hidden" },
-          { src: dark, show: "hidden dark:block" },
-        ].map(({ src, show }) => (
+        {shots.map(({ src, show }) => (
           <Image
             key={src}
             src={src}
